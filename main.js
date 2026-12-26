@@ -1,4 +1,5 @@
 const state = {
+    "phase": "setup",
     "nextForceId": 1,
     "nextUnitId": 1,
     "forces": []
@@ -42,6 +43,7 @@ function createForceElement(f) {
     const forceElement = template.content.querySelector(".forceElement").cloneNode(true);
     forceElement.id = `force-${f.id}`;
     forceElement.querySelector(".forceName").textContent = f.name;
+    forceElement.querySelector(".addUnit").hidden = state.phase !== "setup";
     return forceElement;
 }
 
@@ -49,4 +51,9 @@ function renderForces() {
     const forceElements = state.forces.map(createForceElement);
     document.getElementById("forces").replaceChildren(...forceElements);
 
+}
+
+// DEBUG stuff
+function stoutState() {
+    console.log(state);
 }

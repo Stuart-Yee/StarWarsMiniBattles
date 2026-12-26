@@ -35,11 +35,16 @@
             <div id="forces"></div>
             <div id="turn-sequence"></div>
         </div>
+        <div id="debug">
+            <button onclick="stoutState()">Print State</button>
+        </div>
     </div>
     <template id="forceTemplate">
         <div class="forceElement">
-            <p class="forceName"></p>
-            <p>Units go here...</p>
+            <div class="forceBar">
+                <h2 class="forceName"></h2>
+                <button type="button" class="addUnit">Add Unit</button>
+            </div>
             <div class="unitsArray"></div>
         </div>
     </template>
