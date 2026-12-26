@@ -1,0 +1,155 @@
+{
+    "forces": [
+        {
+            "name": "$str",
+            "affiliation": "$str",
+            "units": [
+                {
+                    "type": "squad",
+                    "recordSheet": {
+                        "stats": {
+                            "squadName": "$str",
+                            "troopType": "$str",
+                            "troopQuality": {
+                                "value": "$enum",
+                                "values": [
+                                    {
+                                        "display": "A",
+                                        "cost": 0
+                                    },
+                                    {
+                                        "display": "V",
+                                        "cost": 10
+                                    },
+                                    {
+                                        "display": "E",
+                                        "cost": 20
+                                    }
+                                ]
+                            },
+                            "move": 1,
+                            "attrsSkills": [
+                                {
+                                    "attribute": {
+                                        "value": "$enum",
+                                        "values": [
+                                            {
+                                                "display": "DEX"
+                                            },
+                                            {
+                                                "display": "KNO"
+                                            },
+                                            {
+                                                "display": "MEC"
+                                            },
+                                            {
+                                                "display": "PER"
+                                            },
+                                            {
+                                                "display": "STR"
+                                            },
+                                            {
+                                                "display": "TEC"
+                                            }
+                                        ]
+                                    },
+                                    "cost": 1,
+                                    "baseScore": 1,
+                                    "modifiedByArmor": true,
+                                    "armorMod": 1,
+                                    "armorModType": {
+                                        "value": "$enum",
+                                        "values": [
+                                            "allChecks",
+                                            "damageResistance"
+                                        ]
+                                    },
+                                    "modifiedScore": 1,
+                                    "skills": [
+                                        {
+                                            "display": "$str",
+                                            "cost": 1,
+                                            "armorMod": 1,
+                                            "modifiedScore": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "walk": 1,
+                            "run": 1,
+                            "command": 1,
+                            "numberInSquad": 1,
+                            "weaponsEquipment": ["$intWeaponID"],
+                            "armor": "$intArmorId",
+                            "commander": {
+                                "displayId": "$str",
+                                "id": 1,
+                                "command": 1,
+                                "cost": 1
+                            },
+                            "specialists": [
+                                {
+                                    "displayId": "$str",
+                                    "id": 1,
+                                    "skill": {
+                                        "name": "$str",
+                                        "baseScore": 1,
+                                        "cost": 1,
+                                        "modifiedScore": 1
+                                    },
+                                    "weapon": "$intWeaponID"
+                                }
+                            ],
+                            "regularTroops": [
+                                {
+                                    "displayId": "$str",
+                                    "id": 1
+                                }
+                            ],
+                            "miscCosts": [
+                                {
+                                    "description": "$str",
+                                    "cost": 1,
+                                    "costPerUnit": true
+                                }
+                            ],
+                            "startingMorale": 1,
+                            "totalSGPCost": 1
+                        },
+                        "status": {
+                            "moraleScore": 1,
+                            "moraleMap": [
+                                "Broken",
+                                "Demoralized",
+                                "Shaken",
+                                "Shaken",
+                                "Steady",
+                                "Steady",
+                                "Steady",
+                                "Steady",
+                                "Steady",
+                                "Steady"
+                            ],
+                            "moraleValue": "$moraleMap",
+                            "command": 1,
+                            "troops": [
+                                {
+                                    "displayId": "$str",
+                                    "condition": {
+                                        "value": "$enum",
+                                        "values": [
+                                            "Good",
+                                            "Wounded",
+                                            "Incapacitated"
+                                        ]
+                                    },
+                                    "inCloseCombat": true
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

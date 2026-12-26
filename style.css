@@ -1,0 +1,65 @@
+#phase {
+    --arrow: 1.25rem; /* depth of the arrow point */
+    --arrow-gap: 4px; /* space between arrows */
+    display: flex;
+    margin-bottom: 1rem;
+}
+
+#phase button {
+    padding: 0.75rem calc(var(--arrow) + 1rem);
+    border: none;
+    background: #1f3a5f;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    /* Pointed right edge, matching notch in the left edge */
+    clip-path: polygon(0 0,
+            calc(100% - var(--arrow)) 0,
+            100% 50%,
+            calc(100% - var(--arrow)) 100%,
+            0 100%,
+            var(--arrow) 50%);
+}
+
+/* Slide each arrow left so the previous point sits in its notch */
+#phase button + button {
+    margin-left: calc(var(--arrow-gap) - var(--arrow));
+}
+
+/* The first arrow has a flat left edge */
+#phase button:first-child {
+    padding-left: 1rem;
+    clip-path: polygon(0 0,
+            calc(100% - var(--arrow)) 0,
+            100% 50%,
+            calc(100% - var(--arrow)) 100%,
+            0 100%);
+}
+
+#phase button:hover {
+    background: #2f5588;
+}
+
+/* clip-path cuts off the browser's focus ring, so show focus another way */
+#phase button:focus-visible {
+    background: #2f5588;
+    text-decoration: underline;
+}
+
+#actions {
+    margin-bottom: 1rem;
+}
+
+#interface {
+    display: grid;
+    /* minmax(0, ...) keeps the ratio fixed even when one side has wide content */
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    gap: 1rem;
+}
+
+/* Temporary: makes the empty layout divs visible */
+#forces,
+#turn-sequence {
+    outline: 1px solid red;
+    min-height: 200px;
+}

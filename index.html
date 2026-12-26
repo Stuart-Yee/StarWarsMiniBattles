@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Star Wars Miniatures Battles</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="weapons.js" defer></script>
+    <!-- Off until the squad form is back on the page
+    <script src="squadBuilder.js" defer></script>
+    -->
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <div id="main">
+        <div id="header">
+            <p>Star Wars Miniatures Battles</p>
+        </div>
+        <div id="phase">
+            <button>Create Forces</button>
+            <button>Start Battle</button>
+        </div>
+        <div id="actions">
+            <button onclick="showAddForceForm()">Add Force</button>
+            <div id="add-force" hidden>
+                <form id="add-force-form">
+                    <p><label>Force name: <input type="text" id="forceName" required></label></p>
+                    <button>Add</button>
+                </form>
+            </div>
+        </div>
+        <div id="interface">
+            <div id="forces"></div>
+            <div id="turn-sequence"></div>
+        </div>
+    </div>
+    <template id="forceTemplate">
+        <div class="forceElement">
+            <p class="forceName"></p>
+            <p>Units go here...</p>
+            <div class="unitsArray"></div>
+        </div>
+    </template>
+    <template id="unitTemplate">
+        <div class="unitElement">
+            <div class="unitDetails"></div>
+            <!-- this will use the squadTemplate and other unit type templates for Heroes, Droids, Vehicles and Creatures -->
+        </div>
+    </template>
+    <template id="squadTemplate">
+        <div class="squadElement">
+            <p class="largeUnitAttr troopType"></p>
+            <p class="largeUnitAttr troopQuality"></p>
+        </div>
+    </template>
+</body>
+
+</html>
