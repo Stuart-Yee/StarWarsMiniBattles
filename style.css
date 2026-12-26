@@ -46,6 +46,15 @@
     text-decoration: underline;
 }
 
+#phase button.currentPhase {
+    background: #2e7d32;
+}
+
+#phase button.currentPhase:hover,
+#phase button.currentPhase:focus-visible {
+    background: #256628;
+}
+
 #actions {
     margin-bottom: 1rem;
 }
@@ -119,4 +128,20 @@
 #turn-sequence {
     outline: 1px solid red;
     min-height: 200px;
+}
+
+/* Temporary: scaffolding for development */
+#debug {
+    margin-top: 3rem;
+    padding: 0.75rem;
+    border: 2px dashed #999;
+    background: #f5f5f5;
+}
+
+#debug::before {
+    content: "Debug";
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #666;
+    font-size: 0.85rem;
 }

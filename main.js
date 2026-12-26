@@ -53,6 +53,14 @@ function renderForces() {
 
 }
 
+function renderPhase() {
+    document.querySelectorAll("#phase button").forEach(button => {
+        button.classList.toggle("currentPhase", button.dataset.phase === state.phase);
+    });
+}
+
+renderPhase();
+
 // DEBUG stuff
 function stoutState() {
     console.log(state);
