@@ -34,7 +34,7 @@ const ARMOR = [
         name: "Spacetrooper",
         strModifier: 3,
         dexModifier: -1,
-        cost: 10
+        cost: 50
     },
     {
         name: "Stormtrooper",
