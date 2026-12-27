@@ -42,9 +42,50 @@ function createForceElement(f) {
     const template = document.getElementById("forceTemplate");
     const forceElement = template.content.querySelector(".forceElement").cloneNode(true);
     forceElement.id = `force-${f.id}`;
+    forceElement.dataset.forceId = f.id;
     forceElement.querySelector(".forceName").textContent = f.name;
     forceElement.querySelector(".addUnit").hidden = state.phase !== "setup";
+    forceElement.querySelector(".unitsArray").replaceChildren(...f.units.map(createUnitElement));
     return forceElement;
+}
+
+function createUnitElement(unit) {
+    const unitElement = cloneTemplate("unitTemplate");
+    unitElement.id = `unit-${unit.id}`;
+    unitElement.dataset.unitId = unit.id;
+    unitElement.querySelector(".editUnit").hidden = state.phase !== "setup";
+    const details = unitElement.querySelector(".unitDetails");
+    if (unit.type === "squad") {
+        details.append(createSquadElement(unit.recordSheet.stats));
+    }
+    return unitElement;
+}
+
+function createSquadElement(stats) {
+    const squadElement = cloneTemplate("squadTemplate");
+    const setText = (selector, text) => squadElement.querySelector(selector).textContent = text;
+
+    const raisedSkills = Object.keys(stats.skillRaises)
+        .map(id => `${SKILLS[id].name} ${getSkillScore(stats, id)}`);
+    const specialists = stats.specialists.map(({ skill, raise, equipment }) => {
+        const score = getSkillScore(stats, skill) + raise;
+        const carrying = equipment ? ` with ${WEAPONS[equipment].name}` : "";
+        return `${SKILLS[skill].name} ${score}${carrying}`;
+    });
+
+    setText(".squadName", stats.squadName);
+    setText(".squadCost", `${calculateSquadCost(stats)} SGP`);
+    setText(".numberInSquad", stats.numberInSquad);
+    setText(".troopQuality", TROOP_QUALITIES[stats.troopQuality].name);
+    setText(".troopType", stats.troopType);
+    setText(".move", stats.move);
+    setText(".attributeScores", ATTRIBUTES.map(attr => `${attr} ${stats.attributes[attr]}`).join("  "));
+    setText(".raisedSkills", raisedSkills.join(", ") || "none raised");
+    setText(".weapons", stats.weaponsEquipment.map(id => WEAPONS[id].name).join(", ") || "none");
+    setText(".armor", stats.armor ? `${ARMOR[stats.armor].name} (${describeArmorEffect(stats.armor)})` : "none");
+    setText(".commanderScore", getSkillScore(stats, "command") + stats.commander.commandRaise);
+    setText(".specialistSummary", specialists.join("; ") || "none");
+    return squadElement;
 }
 
 function renderForces() {
@@ -52,6 +93,20 @@ function renderForces() {
     document.getElementById("forces").replaceChildren(...forceElements);
 
 }
+
+document.getElementById("forces").addEventListener("click", event => {
+    const button = event.target.closest(".addUnit, .editUnit");
+    if (!button) return;
+    const forceId = Number(button.closest(".forceElement").dataset.forceId);
+    const force = state.forces.find(force => force.id === forceId);
+    if (button.matches(".addUnit")) {
+        showAddSquadForm(force);
+    } else {
+        const unitId = Number(button.closest(".unitElement").dataset.unitId);
+        const unit = force.units.find(unit => unit.id === unitId);
+        if (unit.type === "squad") showEditSquadForm(unit);
+    }
+});
 
 function renderPhase() {
     document.querySelectorAll("#phase button").forEach(button => {

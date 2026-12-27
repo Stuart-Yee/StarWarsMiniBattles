@@ -123,6 +123,237 @@
     color: #666;
 }
 
+.unitElement + .unitElement {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #ccc;
+}
+
+.squadHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.squadName {
+    margin: 0;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.squadCost {
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.squadElement p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.attributeScores {
+    white-space: pre-wrap; /* keeps the double spaces between scores */
+}
+
+.editUnit {
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid #1f3a5f;
+    border-radius: 4px;
+    background: white;
+    color: #1f3a5f;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.editUnit:hover,
+.editUnit:focus-visible {
+    background: #1f3a5f;
+    color: white;
+}
+
+/* ---------- Squad form ---------- */
+
+/* Lets the hidden attribute win over any display value set below */
+[hidden] {
+    display: none !important;
+}
+
+#add-squad {
+    border: 1px solid #1f3a5f;
+    border-radius: 4px;
+    align-self: start;
+}
+
+#add-squad-form {
+    padding: 0 0.75rem;
+}
+
+#add-squad-heading {
+    margin: 0 -0.75rem 0.75rem;
+    padding: 0.75rem;
+    background: #1f3a5f;
+    color: white;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+#add-squad-form input,
+#add-squad-form select,
+#add-squad-form button {
+    box-sizing: border-box;
+    padding: 0.3rem 0.4rem;
+    font: inherit;
+}
+
+#add-squad-form input[type="number"] {
+    width: 4rem;
+}
+
+#add-squad-form select {
+    max-width: 100%;
+}
+
+#add-squad-form fieldset {
+    min-width: 0;
+    margin: 1rem 0 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+#add-squad-form legend {
+    padding: 0 0.35rem;
+    font-weight: bold;
+}
+
+.formFields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+}
+
+.formFields label,
+.pickerRow label,
+.specialistElement > label:not(.raiseRow) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.formFields input[type="text"],
+.formFields select {
+    width: 100%;
+}
+
+#attributes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem 1.5rem;
+}
+
+.attributeRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid #1f3a5f;
+    font-weight: bold;
+}
+
+/* name, plus sign, raise, resulting score */
+.raiseRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto 1.75rem;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+}
+
+.score {
+    font-weight: bold;
+    text-align: right;
+}
+
+.pickerRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+#selected-weapons {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#selected-weapons li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+#armor-effect {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+
+#armor-effect:empty {
+    display: none;
+}
+
+.specialistElement {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Stays in view while the rest of the form scrolls */
+.formFooter {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 1rem -0.75rem 0;
+    padding: 0.75rem;
+    border-top: 1px solid #1f3a5f;
+    background: white;
+}
+
+.formFooter p {
+    margin: 0;
+}
+
+#cancel-squad {
+    margin-left: auto;
+}
+
+#add-squad-form .primary {
+    border: 1px solid #2e7d32;
+    border-radius: 4px;
+    background: #2e7d32;
+    color: white;
+    cursor: pointer;
+}
+
+#add-squad-form .primary:hover {
+    background: #256628;
+}
+
 /* Temporary: makes the empty layout divs visible */
 #forces,
 #turn-sequence {

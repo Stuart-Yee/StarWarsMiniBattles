@@ -1,134 +1,338 @@
-const TROOP_QUALITIES = {
-    "A": { "name": "Average", "cost": 0 },
-    "V": { "name": "Veteran", "cost": 10 },
-    "E": { "name": "Elite", "cost": 20 }
-};
+const MAX_SPECIALISTS = 2;
 
+const turnSequence = document.getElementById("turn-sequence");
 const squadFormContainer = document.getElementById("add-squad");
 const squadForm = document.getElementById("add-squad-form");
 const squadNameInput = document.getElementById("squadName");
 const troopTypeInput = document.getElementById("troopType");
 const troopQualitySelect = document.getElementById("troopQuality");
 const numberInSquadInput = document.getElementById("numberInSquad");
+const moveInput = document.getElementById("move");
+const attributesContainer = document.getElementById("attributes");
+const optionalSkillSelect = document.getElementById("optionalSkill");
 const weaponSelect = document.getElementById("weaponSelect");
 const selectedWeaponsList = document.getElementById("selected-weapons");
-const squadCostField = document.getElementById("squad-cost");
+const armorSelect = document.getElementById("armorSelect");
+const commandRaiseInput = document.getElementById("commandRaise");
+const specialistsContainer = document.getElementById("specialists");
+const addSpecialistButton = document.getElementById("add-specialist");
 
-// The squad form is shared by all forces; these track what it is editing.
-let squadFormForce = null;
+// One form is shared by all forces; these track what it is editing.
+let squadFormForce = null; // where a new squad will be added
+let squadBeingEdited = null; // null when adding a new squad
+let savedFormValues = null; // the form as it was opened, to spot unsaved changes
 let selectedWeaponIds = [];
 
-// Troop quality and weapons are both paid once per trooper.
-function calculateSquadCost(stats) {
-    const weaponCost = stats.weaponsEquipment
-        .reduce((total, weaponId) => total + WEAPONS[weaponId].cost, 0);
-    const costPerTrooper = TROOP_QUALITIES[stats.troopQuality].cost + weaponCost;
-    return costPerTrooper * stats.numberInSquad;
+function cloneTemplate(templateId) {
+    return document.getElementById(templateId).content.firstElementChild.cloneNode(true);
+}
+
+// ---------- Dropdowns ----------
+
+// groups: [[label, [[value, text], ...]], ...]
+function addGroupedOptions(select, groups) {
+    groups.forEach(([label, options]) => {
+        if (options.length === 0) return;
+        const group = document.createElement("optgroup");
+        group.label = label;
+        group.append(...options.map(([value, text]) => new Option(text, value)));
+        select.append(group);
+    });
+}
+
+function getWeaponGroups() {
+    const categories = {};
+    WEAPONS.forEach((weapon, weaponId) => {
+        if (!weapon) return;
+        categories[weapon.category] ??= [];
+        categories[weapon.category].push([weaponId, `${weapon.name} (${weapon.cost})`]);
+    });
+    return Object.entries(categories);
+}
+
+function getSquadSkillGroups(includeSkill = () => true) {
+    return ATTRIBUTES.map(attr => {
+        const skills = getSkillsForAttr(attr, "squad", false).filter(([id, skill]) => includeSkill(skill));
+        return [attr, skills.map(([id, skill]) => [id, skill.name])];
+    });
+}
+
+// ---------- Building the form ----------
+
+function createSkillRow(skillId, skill) {
+    const row = cloneTemplate("skillRowTemplate");
+    row.dataset.skillId = skillId;
+    // Skills not printed on the squad sheet stay hidden until picked from the dropdown
+    row.hidden = !skill.defaultFor.includes("squad");
+    row.querySelector(".skillName").textContent = skill.name;
+    return row;
+}
+
+function createAttributeElement(attr) {
+    const attributeElement = cloneTemplate("attributeTemplate");
+    attributeElement.querySelector(".attributeName").textContent = attr;
+    attributeElement.querySelector(".attributeScore").dataset.attr = attr;
+    const rows = getSkillsForAttr(attr, "squad", false).map(([id, skill]) => createSkillRow(id, skill));
+    attributeElement.querySelector(".skillRows").append(...rows);
+    return attributeElement;
+}
+
+function buildSquadForm() {
+    Object.entries(TROOP_QUALITIES).forEach(([key, quality]) => {
+        troopQualitySelect.add(new Option(`${quality.name} (${quality.cost})`, key));
+    });
+    attributesContainer.append(...ATTRIBUTES.map(createAttributeElement));
+    addGroupedOptions(optionalSkillSelect, getSquadSkillGroups(skill => !skill.defaultFor.includes("squad")));
+    addGroupedOptions(weaponSelect, getWeaponGroups());
+    ARMOR.forEach((armor, armorId) => {
+        if (armor) armorSelect.add(new Option(`${armor.name} (${armor.cost})`, armorId));
+    });
+}
+
+// e.g. "DEX -1, STR +1 when resisting damage"
+function describeArmorEffect(armorId) {
+    const armor = ARMOR[armorId];
+    if (!armor) return "";
+    const effects = [];
+    if (armor.dexModifier) effects.push(`DEX ${formatModifier(armor.dexModifier)}`);
+    if (armor.strModifier) effects.push(`STR ${formatModifier(armor.strModifier)} when resisting damage`);
+    return effects.join(", ");
+}
+
+function formatModifier(number) {
+    return number > 0 ? `+${number}` : `${number}`;
+}
+
+// ---------- Reading the form ----------
+
+// An empty number box counts as 0 while the user is still typing
+function readNumber(input) {
+    return input.valueAsNumber || 0;
 }
 
 function readSquadForm() {
-    const stats = {
+    const attributes = {};
+    attributesContainer.querySelectorAll(".attributeScore").forEach(input => {
+        attributes[input.dataset.attr] = readNumber(input);
+    });
+
+    // Only raised skills are stored; anything missing counts as 0
+    const skillRaises = {};
+    attributesContainer.querySelectorAll(".skillRow").forEach(row => {
+        const raise = readNumber(row.querySelector(".skillRaise"));
+        if (raise !== 0) skillRaises[row.dataset.skillId] = raise;
+    });
+
+    const specialists = [...specialistsContainer.children].map(element => ({
+        "skill": element.querySelector(".specialistSkill").value,
+        "raise": readNumber(element.querySelector(".specialistRaise")),
+        "equipment": Number(element.querySelector(".specialistEquipment").value) || null
+    }));
+
+    return {
         "squadName": squadNameInput.value.trim(),
         "troopType": troopTypeInput.value.trim(),
         "troopQuality": troopQualitySelect.value,
-        "numberInSquad": numberInSquadInput.valueAsNumber || 0,
-        "weaponsEquipment": [...selectedWeaponIds]
+        "numberInSquad": readNumber(numberInSquadInput),
+        "move": readNumber(moveInput),
+        "attributes": attributes,
+        "skillRaises": skillRaises,
+        "weaponsEquipment": [...selectedWeaponIds],
+        "armor": Number(armorSelect.value) || null,
+        "commander": { "commandRaise": readNumber(commandRaiseInput) },
+        "specialists": specialists
     };
-    stats.totalSGPCost = calculateSquadCost(stats);
-    return stats;
 }
 
-function updateSquadCost() {
-    squadCostField.textContent = `Total cost: ${readSquadForm().totalSGPCost}`;
+// ---------- Keeping the form up to date ----------
+
+// Recalculates every score and cost shown on the form
+function updateSquadForm() {
+    const stats = readSquadForm();
+
+    attributesContainer.querySelectorAll(".skillRow").forEach(row => {
+        row.querySelector(".skillScore").textContent = getSkillScore(stats, row.dataset.skillId);
+    });
+    document.getElementById("commander-score").textContent =
+        getSkillScore(stats, "command") + stats.commander.commandRaise;
+    [...specialistsContainer.children].forEach((element, index) => {
+        const specialist = stats.specialists[index];
+        element.querySelector(".specialistScore").textContent =
+            getSkillScore(stats, specialist.skill) + specialist.raise;
+    });
+
+    document.getElementById("armor-effect").textContent = describeArmorEffect(stats.armor);
+
+    // Squad size includes the commander and specialists
+    numberInSquadInput.min = 1 + stats.specialists.length;
+    addSpecialistButton.disabled = stats.specialists.length >= MAX_SPECIALISTS;
+
+    document.getElementById("trooper-cost").textContent = calculateTrooperCost(stats);
+    document.getElementById("squad-cost").textContent = calculateSquadCost(stats);
 }
 
 function renderSelectedWeapons() {
     selectedWeaponsList.replaceChildren(...selectedWeaponIds.map(weaponId => {
         const weapon = WEAPONS[weaponId];
-        const item = document.createElement("li");
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.textContent = "Remove";
-        removeButton.addEventListener("click", () => {
-            selectedWeaponIds = selectedWeaponIds.filter(id => id !== weaponId);
-            renderSelectedWeapons();
-        });
-        item.append(`${weapon.name} (${weapon.cost} per trooper) `, removeButton);
+        const item = cloneTemplate("selectedWeaponTemplate");
+        item.querySelector(".weaponName").textContent = `${weapon.name} (${weapon.cost})`;
+        const removeButton = item.querySelector(".removeWeapon");
+        removeButton.dataset.weaponId = weaponId;
+        removeButton.setAttribute("aria-label", `Remove ${weapon.name}`);
         return item;
     }));
-    updateSquadCost();
+    updateSquadForm();
 }
 
-function populateSquadFormOptions() {
-    for (const [key, quality] of Object.entries(TROOP_QUALITIES)) {
-        troopQualitySelect.add(new Option(`${quality.name} (${quality.cost} per trooper)`, key));
-    }
-    const groups = {};
-    WEAPONS.forEach((weapon, weaponId) => {
-        if (!weapon) return;
-        if (!groups[weapon.category]) {
-            const group = document.createElement("optgroup");
-            group.label = weapon.category;
-            weaponSelect.append(group);
-            groups[weapon.category] = group;
-        }
-        groups[weapon.category].append(new Option(`${weapon.name} (${weapon.cost})`, weaponId));
-    });
+function addSpecialist() {
+    const element = cloneTemplate("specialistTemplate");
+    addGroupedOptions(element.querySelector(".specialistSkill"), getSquadSkillGroups());
+    addGroupedOptions(element.querySelector(".specialistEquipment"), getWeaponGroups());
+    specialistsContainer.append(element);
+    updateSquadForm();
+    return element;
 }
 
-function showAddSquadForm(force) {
-    squadFormForce = force;
-    document.getElementById("add-squad-heading").textContent = `Add squad to ${force.name}`;
+// ---------- Opening, closing and saving ----------
+
+function showSquadForm(heading) {
+    document.getElementById("add-squad-heading").textContent = heading;
+    turnSequence.hidden = true;
     squadFormContainer.hidden = false;
     squadNameInput.focus();
 }
 
-function closeSquadForm() {
-    squadForm.reset();
-    selectedWeaponIds = [];
+function showAddSquadForm(force) {
+    // Switching forces while adding a squad keeps what has been typed so far
+    const alreadyAdding = !squadFormContainer.hidden && !squadBeingEdited;
+    if (!alreadyAdding) {
+        if (!confirmDiscardChanges()) return;
+        resetSquadForm();
+    }
+    squadFormForce = force;
+    showSquadForm(`Add squad to ${force.name}`);
+}
+
+function showEditSquadForm(squad) {
+    if (squad !== squadBeingEdited) {
+        if (!confirmDiscardChanges()) return;
+        resetSquadForm();
+        fillSquadForm(squad.recordSheet.stats);
+        squadBeingEdited = squad;
+    }
+    showSquadForm(`Edit ${squad.recordSheet.stats.squadName}`);
+}
+
+// Returns true if it is safe to replace what is on the form
+function confirmDiscardChanges() {
+    const hasChanges = !squadFormContainer.hidden && JSON.stringify(readSquadForm()) !== savedFormValues;
+    return !hasChanges || confirm("Discard unsaved changes to this squad?");
+}
+
+// The reverse of readSquadForm: puts a squad's stats into the form
+function fillSquadForm(stats) {
+    squadNameInput.value = stats.squadName;
+    troopTypeInput.value = stats.troopType;
+    troopQualitySelect.value = stats.troopQuality;
+    numberInSquadInput.value = stats.numberInSquad;
+    moveInput.value = stats.move;
+    armorSelect.value = stats.armor ?? "";
+    commandRaiseInput.value = stats.commander.commandRaise;
+
+    attributesContainer.querySelectorAll(".attributeScore").forEach(input => {
+        input.value = stats.attributes[input.dataset.attr];
+    });
+    Object.entries(stats.skillRaises).forEach(([skillId, raise]) => {
+        const row = attributesContainer.querySelector(`[data-skill-id="${skillId}"]`);
+        row.hidden = false;
+        row.querySelector(".skillRaise").value = raise;
+    });
+
+    stats.specialists.forEach(specialist => {
+        const element = addSpecialist();
+        element.querySelector(".specialistSkill").value = specialist.skill;
+        element.querySelector(".specialistRaise").value = specialist.raise;
+        element.querySelector(".specialistEquipment").value = specialist.equipment ?? "";
+    });
+
+    selectedWeaponIds = [...stats.weaponsEquipment];
     renderSelectedWeapons();
+    savedFormValues = JSON.stringify(readSquadForm());
+}
+
+function resetSquadForm() {
+    squadForm.reset();
+    squadBeingEdited = null;
+    selectedWeaponIds = [];
+    specialistsContainer.replaceChildren();
+    attributesContainer.querySelectorAll(".skillRow").forEach(row => {
+        row.hidden = !SKILLS[row.dataset.skillId].defaultFor.includes("squad");
+    });
+    renderSelectedWeapons();
+    savedFormValues = JSON.stringify(readSquadForm());
+}
+
+function closeSquadForm() {
+    resetSquadForm();
     squadFormForce = null;
     squadFormContainer.hidden = true;
+    turnSequence.hidden = false;
 }
 
-function renderSquad(squad, containerElement) {
-    const stats = squad.recordSheet.stats;
-    const quality = TROOP_QUALITIES[stats.troopQuality].name;
-    const weapons = stats.weaponsEquipment.map(id => WEAPONS[id].name).join(", ") || "no weapons";
-    const item = document.createElement("li");
-    item.id = `squad-${squad.id}`;
-    item.textContent = `${stats.squadName}: ${stats.numberInSquad} ${quality} ${stats.troopType}, `
-        + `${weapons} (${stats.totalSGPCost} points)`;
-    containerElement.append(item);
+function createSquad(stats) {
+    return {
+        "id": state.nextUnitId++,
+        "type": "squad",
+        "recordSheet": { "stats": stats }
+    };
 }
 
-document.getElementById("add-weapon").addEventListener("click", () => {
-    const weaponId = Number(weaponSelect.value);
-    if (!selectedWeaponIds.includes(weaponId)) {
-        selectedWeaponIds.push(weaponId);
-        renderSelectedWeapons();
-    }
-});
-
-document.getElementById("cancel-squad").addEventListener("click", closeSquadForm);
-squadForm.addEventListener("input", updateSquadCost);
+squadForm.addEventListener("input", updateSquadForm);
 
 squadForm.addEventListener("submit", event => {
     event.preventDefault();
-    for (const input of [squadNameInput, troopTypeInput]) {
-        input.value = input.value.trim();
+    let squad = squadBeingEdited;
+    if (squad) {
+        squad.recordSheet.stats = readSquadForm();
+    } else {
+        squad = createSquad(readSquadForm());
+        squadFormForce.units.push(squad);
     }
-    if (!squadForm.reportValidity()) return;
-
-    const squad = {
-        "id": state.nextUnitId++,
-        "type": "squad",
-        "recordSheet": { "stats": readSquadForm() }
-    };
-    squadFormForce.units.push(squad);
-    renderSquad(squad, document.querySelector(`#force-${squadFormForce.id} .squads`));
+    renderForces();
     closeSquadForm();
+    document.getElementById(`unit-${squad.id}`).scrollIntoView({ block: "nearest" });
 });
 
-populateSquadFormOptions();
-updateSquadCost();
+document.getElementById("cancel-squad").addEventListener("click", closeSquadForm);
+
+document.getElementById("add-optional-skill").addEventListener("click", () => {
+    const row = attributesContainer.querySelector(`[data-skill-id="${optionalSkillSelect.value}"]`);
+    row.hidden = false;
+    row.querySelector(".skillRaise").focus();
+});
+
+document.getElementById("add-weapon").addEventListener("click", () => {
+    const weaponId = Number(weaponSelect.value);
+    if (selectedWeaponIds.includes(weaponId)) return;
+    selectedWeaponIds.push(weaponId);
+    renderSelectedWeapons();
+});
+
+selectedWeaponsList.addEventListener("click", event => {
+    const button = event.target.closest(".removeWeapon");
+    if (!button) return;
+    selectedWeaponIds = selectedWeaponIds.filter(id => id !== Number(button.dataset.weaponId));
+    renderSelectedWeapons();
+});
+
+addSpecialistButton.addEventListener("click", addSpecialist);
+
+specialistsContainer.addEventListener("click", event => {
+    const button = event.target.closest(".removeSpecialist");
+    if (!button) return;
+    button.closest(".specialistElement").remove();
+    updateSquadForm();
+});
+
+buildSquadForm();
+updateSquadForm();

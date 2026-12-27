@@ -7,11 +7,10 @@
     <title>Star Wars Miniatures Battles</title>
     <link rel="stylesheet" href="style.css">
     <script src="weapons.js" defer></script>
+    <script src="armor.js" defer></script>
     <script src="attributesAndSkills.js" defer></script>
     <script src="unitCostCalculator.js" defer></script>
-    <!-- Off until the squad form is back on the page
     <script src="squadBuilder.js" defer></script>
-    -->
     <script src="main.js" defer></script>
 </head>
 
@@ -36,6 +35,61 @@
         <div id="interface">
             <div id="forces"></div>
             <div id="turn-sequence"></div>
+            <div id="add-squad" hidden>
+                <form id="add-squad-form">
+                    <h2 id="add-squad-heading">Add squad</h2>
+                    <div class="formFields">
+                        <label>Squad name <input type="text" id="squadName" required pattern=".*\S.*" title="Enter a name"></label>
+                        <label>Troop type <input type="text" id="troopType" required pattern=".*\S.*" title="Enter a troop type"></label>
+                        <label>Quality <select id="troopQuality"></select></label>
+                        <label>Number in squad <input type="number" id="numberInSquad" min="1" value="10" required></label>
+                        <label>Move <input type="number" id="move" min="0" value="10" required></label>
+                    </div>
+                    <fieldset>
+                        <legend>Attributes and skills</legend>
+                        <div id="attributes"></div>
+                        <div class="pickerRow">
+                            <label>Other skill <select id="optionalSkill"></select></label>
+                            <button type="button" id="add-optional-skill">Add Skill</button>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Weapons (every trooper)</legend>
+                        <ul id="selected-weapons"></ul>
+                        <div class="pickerRow">
+                            <label>Weapon <select id="weaponSelect"></select></label>
+                            <button type="button" id="add-weapon">Add Weapon</button>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Armor (every trooper)</legend>
+                        <select id="armorSelect" aria-label="Armor">
+                            <option value="">None</option>
+                        </select>
+                        <p id="armor-effect"></p>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Commander</legend>
+                        <label class="raiseRow">
+                            <span>Command</span>
+                            <span>+</span>
+                            <input type="number" id="commandRaise" min="0" value="0" required>
+                            <span id="commander-score" class="score"></span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Specialists (up to 2)</legend>
+                        <div id="specialists"></div>
+                        <button type="button" id="add-specialist">Add Specialist</button>
+                    </fieldset>
+                    <div class="formFooter">
+                        <p>Per trooper: <span id="trooper-cost"></span></p>
+                        <p>Squad total: <strong><span id="squad-cost"></span> SGP</strong></p>
+                        <button type="button" id="cancel-squad">Cancel</button>
+                        <button class="primary">Save Squad</button>
+                    </div>
+                </form>
+            </div>
         </div>
         <div id="debug">
             <button onclick="stoutState()">Print State</button>
@@ -53,13 +107,64 @@
     <template id="unitTemplate">
         <div class="unitElement">
             <div class="unitDetails"></div>
+            <button type="button" class="editUnit">Edit</button>
             <!-- this will use the squadTemplate and other unit type templates for Heroes, Droids, Vehicles and Creatures -->
         </div>
     </template>
     <template id="squadTemplate">
         <div class="squadElement">
-            <p class="largeUnitAttr troopType"></p>
-            <p class="largeUnitAttr troopQuality"></p>
+            <div class="squadHeading">
+                <h3 class="squadName"></h3>
+                <span class="squadCost"></span>
+            </div>
+            <p class="largeUnitAttr"><span class="numberInSquad"></span> <span class="troopQuality"></span> <span class="troopType"></span>, Move <span class="move"></span></p>
+            <p class="attributeScores"></p>
+            <p>Skills: <span class="raisedSkills"></span></p>
+            <p>Weapons: <span class="weapons"></span></p>
+            <p>Armor: <span class="armor"></span></p>
+            <p>Commander: Command <span class="commanderScore"></span></p>
+            <p>Specialists: <span class="specialistSummary"></span></p>
+        </div>
+    </template>
+    <!-- Pieces of the squad form -->
+    <template id="attributeTemplate">
+        <div class="attributeElement">
+            <label class="attributeRow">
+                <span class="attributeName"></span>
+                <input type="number" class="attributeScore" min="2" value="2" required>
+            </label>
+            <div class="skillRows"></div>
+        </div>
+    </template>
+    <template id="skillRowTemplate">
+        <label class="skillRow raiseRow">
+            <span class="skillName"></span>
+            <span>+</span>
+            <input type="number" class="skillRaise" min="0" value="0" required>
+            <span class="skillScore score"></span>
+        </label>
+    </template>
+    <template id="selectedWeaponTemplate">
+        <li>
+            <span class="weaponName"></span>
+            <button type="button" class="removeWeapon">Remove</button>
+        </li>
+    </template>
+    <template id="specialistTemplate">
+        <div class="specialistElement">
+            <label>Skill <select class="specialistSkill"></select></label>
+            <label class="raiseRow">
+                <span>Score</span>
+                <span>+</span>
+                <input type="number" class="specialistRaise" min="0" value="0" required>
+                <span class="specialistScore score"></span>
+            </label>
+            <label>Extra equipment
+                <select class="specialistEquipment">
+                    <option value="">None</option>
+                </select>
+            </label>
+            <button type="button" class="removeSpecialist">Remove Specialist</button>
         </div>
     </template>
 </body>

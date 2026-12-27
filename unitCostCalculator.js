@@ -1,20 +1,22 @@
 const TROOP_QUALITIES = {
-    A: 0,
-    V: 10,
-    E: 20
+    A: { name: "Average", cost: 0 },
+    V: { name: "Veteran", cost: 10 },
+    E: { name: "Elite", cost: 20 }
 };
 
-// A trooper's score in that skill
+// A trooper's score in that skill, including any armor penalty to DEX.
+// Armor's STR bonus only applies when resisting damage, so it is not included here.
 function getSkillScore(stats, skillId) {
     const parentAttr = SKILLS[skillId].attr;
     const attrScore = stats.attributes[parentAttr];
     const skillCost = stats.skillRaises[skillId] ?? 0;
-    return attrScore + skillCost;
+    const armorModifier = parentAttr === "DEX" ? ARMOR[stats.armor]?.dexModifier ?? 0 : 0;
+    return attrScore + skillCost + armorModifier;
 }
 
 //  Cost of one trooper
 function calculateTrooperCost(stats) {
-    const qualityCost = TROOP_QUALITIES[stats.troopQuality];
+    const qualityCost = TROOP_QUALITIES[stats.troopQuality].cost;
     const moveCost = stats.move;
     const attrCost = Object.values(stats.attributes).reduce((agg, val) => agg+val, 0);
     const skillRaiseCost = Object.values(stats.skillRaises).reduce((agg, val) => agg+val, 0);
@@ -22,7 +24,8 @@ function calculateTrooperCost(stats) {
         const itemCost = WEAPONS[val].cost;
         return agg + itemCost;
     }, 0);
-    return qualityCost + moveCost + attrCost + skillRaiseCost + weaponCost;
+    const armorCost = ARMOR[stats.armor]?.cost ?? 0;
+    return qualityCost + moveCost + attrCost + skillRaiseCost + weaponCost + armorCost;
 }
 
 //  Total for the squad
