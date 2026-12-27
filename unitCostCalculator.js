@@ -4,14 +4,26 @@ const TROOP_QUALITIES = {
     E: { name: "Elite", cost: 20 }
 };
 
-// A trooper's score in that skill, including any armor penalty to DEX.
-// Armor's STR bonus only applies when resisting damage, so it is not included here.
+// A trooper's score in that skill, before any armor modifier
 function getSkillScore(stats, skillId) {
     const parentAttr = SKILLS[skillId].attr;
     const attrScore = stats.attributes[parentAttr];
     const skillCost = stats.skillRaises[skillId] ?? 0;
-    const armorModifier = parentAttr === "DEX" ? ARMOR[stats.armor]?.dexModifier ?? 0 : 0;
-    return attrScore + skillCost + armorModifier;
+    return attrScore + skillCost;
+}
+
+// How armor changes an attribute: DEX for everything, STR only when resisting damage
+function getAttributeArmorModifier(stats, attr) {
+    const armor = ARMOR[stats.armor];
+    if (attr === "DEX") return armor?.dexModifier ?? 0;
+    if (attr === "STR") return armor?.strModifier ?? 0;
+    return 0;
+}
+
+// DEX skills share the DEX penalty. STR skills don't get the damage resistance bonus.
+function getSkillArmorModifier(stats, skillId) {
+    const parentAttr = SKILLS[skillId].attr;
+    return parentAttr === "DEX" ? getAttributeArmorModifier(stats, "DEX") : 0;
 }
 
 //  Cost of one trooper

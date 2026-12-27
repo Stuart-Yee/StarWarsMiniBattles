@@ -66,9 +66,9 @@ function createSquadElement(stats) {
     const setText = (selector, text) => squadElement.querySelector(selector).textContent = text;
 
     const raisedSkills = Object.keys(stats.skillRaises)
-        .map(id => `${SKILLS[id].name} ${getSkillScore(stats, id)}`);
+        .map(id => `${SKILLS[id].name} ${formatSkillScore(stats, id)}`);
     const specialists = stats.specialists.map(({ skill, raise, equipment }) => {
-        const score = getSkillScore(stats, skill) + raise;
+        const score = formatSkillScore(stats, skill, raise);
         const carrying = equipment ? ` with ${WEAPONS[equipment].name}` : "";
         return `${SKILLS[skill].name} ${score}${carrying}`;
     });
@@ -79,11 +79,11 @@ function createSquadElement(stats) {
     setText(".troopQuality", TROOP_QUALITIES[stats.troopQuality].name);
     setText(".troopType", stats.troopType);
     setText(".move", stats.move);
-    setText(".attributeScores", ATTRIBUTES.map(attr => `${attr} ${stats.attributes[attr]}`).join("  "));
+    setText(".attributeScores", ATTRIBUTES.map(attr => `${attr} ${formatAttributeScore(stats, attr)}`).join("  "));
     setText(".raisedSkills", raisedSkills.join(", ") || "none raised");
     setText(".weapons", stats.weaponsEquipment.map(id => WEAPONS[id].name).join(", ") || "none");
     setText(".armor", stats.armor ? `${ARMOR[stats.armor].name} (${describeArmorEffect(stats.armor)})` : "none");
-    setText(".commanderScore", getSkillScore(stats, "command") + stats.commander.commandRaise);
+    setText(".commanderScore", formatSkillScore(stats, "command", stats.commander.commandRaise));
     setText(".specialistSummary", specialists.join("; ") || "none");
     return squadElement;
 }

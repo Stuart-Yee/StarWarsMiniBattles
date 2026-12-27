@@ -103,6 +103,20 @@ function formatModifier(number) {
     return number > 0 ? `+${number}` : `${number}`;
 }
 
+// "4 (3)": the score, then the score in armor if armor changes it
+function formatScore(score, armorModifier) {
+    return armorModifier ? `${score} (${score + armorModifier})` : `${score}`;
+}
+
+function formatAttributeScore(stats, attr) {
+    return formatScore(stats.attributes[attr], getAttributeArmorModifier(stats, attr));
+}
+
+// extraRaise: what a commander or specialist adds on top of the squad's score
+function formatSkillScore(stats, skillId, extraRaise = 0) {
+    return formatScore(getSkillScore(stats, skillId) + extraRaise, getSkillArmorModifier(stats, skillId));
+}
+
 // ---------- Reading the form ----------
 
 // An empty number box counts as 0 while the user is still typing
@@ -150,15 +164,22 @@ function readSquadForm() {
 function updateSquadForm() {
     const stats = readSquadForm();
 
+    attributesContainer.querySelectorAll(".attributeRow").forEach(row => {
+        const { attr } = row.querySelector(".attributeScore").dataset;
+        const armorModifier = getAttributeArmorModifier(stats, attr);
+        // The input already shows the unarmored score
+        row.querySelector(".armoredScore").textContent =
+            armorModifier ? `(${stats.attributes[attr] + armorModifier})` : "";
+    });
     attributesContainer.querySelectorAll(".skillRow").forEach(row => {
-        row.querySelector(".skillScore").textContent = getSkillScore(stats, row.dataset.skillId);
+        row.querySelector(".skillScore").textContent = formatSkillScore(stats, row.dataset.skillId);
     });
     document.getElementById("commander-score").textContent =
-        getSkillScore(stats, "command") + stats.commander.commandRaise;
+        formatSkillScore(stats, "command", stats.commander.commandRaise);
     [...specialistsContainer.children].forEach((element, index) => {
         const specialist = stats.specialists[index];
         element.querySelector(".specialistScore").textContent =
-            getSkillScore(stats, specialist.skill) + specialist.raise;
+            formatSkillScore(stats, specialist.skill, specialist.raise);
     });
 
     document.getElementById("armor-effect").textContent = describeArmorEffect(stats.armor);
