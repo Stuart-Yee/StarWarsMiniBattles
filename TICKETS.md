@@ -2,6 +2,8 @@
 
 - [ ] **FEAT** - Save to localStorage
   - Save after each state change and load at startup. Do the text keys chore first, so there is no saved data to convert.
+- [ ] **FEAT** - Export/import state
+  - Download the whole `state` as a JSON file and load it back later. Include a version number, check the file before replacing anything, and confirm before overwriting current forces. Do the text keys chore first.
 - [ ] **FEAT** - Delete a squad
   - Decide what happens if the squad is open in the form (simplest: close the form).
 - [x] **BUGFIX** - Spacetrooper armor cost fix
@@ -9,16 +11,16 @@
 - [ ] **FEAT** - Write-in skills
   - Any unit can have them. Needs `customSkills` on the unit and a `getSkill` lookup that checks it.
 - [ ] **FEAT** - Skill specializations
-  - Rules and cost to be defined.
+  - Book rules and cost to be defined. See `HOUSE_RULES.md` for half-cost specializations and the Repeating Blaster requirement.
 - [ ] **FEAT** - Duplicate a squad
   - The copy needs its own ID and its own copy of the stats.
 - [ ] **FEAT** - Display SGP total for each force
 - [ ] **FEAT** - Display weapon/equipment details on card
   - Damage should include STR or Control where it applies.
 - [ ] **FEAT** - Calculate Walk Rate and Run Rate
-  - Formulas to be defined. Calculate them from the squad's stats rather than storing them.
+  - Formulas to be defined. Example from `SquadSheetExample.png`: Move 10 gives Walk 8, Run 13. Calculate them from the squad's stats rather than storing them.
 - [ ] **FEAT** - Show Starting Morale
-  - Depends on troop quality (Average, Veteran, Elite). Values needed from the book.
+  - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
 - [ ] **CHORE** - Update to text keys for weapons and armor
   - Squads currently store array positions, so reordering the lists would change existing squads.
 - [ ] **CHORE** - Update `schema.json`
