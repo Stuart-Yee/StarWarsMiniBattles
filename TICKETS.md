@@ -1,9 +1,9 @@
 # Squad Builder Tickets
 
 - [ ] **FEAT** - Save to localStorage
-  - Save after each state change and load at startup. Do the text keys chore first, so there is no saved data to convert.
+  - Save after each state change and load at startup.
 - [ ] **FEAT** - Export/import state
-  - Download the whole `state` as a JSON file and load it back later. Include a version number, check the file before replacing anything, and confirm before overwriting current forces. Do the text keys chore first.
+  - Download the whole `state` as a JSON file and load it back later. Include a version number, check the file before replacing anything, and confirm before overwriting current forces.
 - [ ] **FEAT** - Delete a squad
   - Decide what happens if the squad is open in the form (simplest: close the form).
 - [x] **BUGFIX** - Spacetrooper armor cost fix
@@ -21,9 +21,9 @@
   - Formulas to be defined. Example from `SquadSheetExample.png`: Move 10 gives Walk 8, Run 13. Calculate them from the squad's stats rather than storing them.
 - [ ] **FEAT** - Show Starting Morale
   - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
-- [ ] **CHORE** - Update to text keys for weapons and armor
-  - Squads currently store array positions, so reordering the lists would change existing squads.
+- [x] **CHORE** - Update to text keys for weapons and armor
+  - Squads now store keys such as `blasterRifle`. Never rename a key once games are saved.
 - [ ] **CHORE** - Update `schema.json`
   - Match what squads actually store.
-- [ ] **CHORE** - Delete `weapons.json`
-  - Unused copy of `weapons.js`.
+- [x] **CHORE** - Delete `weapons.json`
+  - Was an unused copy of `weapons.js`.
