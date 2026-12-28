@@ -60,9 +60,9 @@ const TEST_SQUAD = {
     "move": 10,
     "attributes": { "DEX": 3, "KNO": 2, "MEC": 2, "PER": 2, "STR": 3, "TEC": 2 },
     "skillRaises": { "blaster": 2, "meleeCombat": 2, "command": 1, "brawling": 2 },
-    "weaponsEquipment": [6, 25],
+    "weaponsEquipment": ["blasterRifle", "vibroaxe"],
     "commander": { "commandRaise": 1 },
     "specialists": [
-        { "skill": "blaster", "raise": 1, "equipment": 8 }
+        { "skill": "blaster", "raise": 1, "equipment": "repeatingBlaster" }
     ]
 }

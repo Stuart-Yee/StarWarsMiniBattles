@@ -1,6 +1,6 @@
-const WEAPONS = [
-    null,
-    {
+// Squads refer to weapons by key (e.g. "blasterRifle"), so never rename a key once games are saved.
+const WEAPONS = {
+    holdOutBlaster: {
         "name": "Hold-Out Blaster",
         "category": "Blasters",
         "damage": 3,
@@ -14,7 +14,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    sportingBlaster: {
         "name": "Sporting Blaster",
         "category": "Blasters",
         "damage": 3,
@@ -28,7 +28,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    blasterPistol: {
         "name": "Blaster Pistol",
         "category": "Blasters",
         "damage": 4,
@@ -42,7 +42,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    heavyBlasterPistol: {
         "name": "Heavy Blaster Pistol",
         "category": "Blasters",
         "damage": 5,
@@ -56,7 +56,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    huntingBlaster: {
         "name": "Hunting Blaster",
         "category": "Blasters",
         "damage": 4,
@@ -70,7 +70,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    blasterRifle: {
         "name": "Blaster Rifle",
         "category": "Blasters",
         "damage": 5,
@@ -84,7 +84,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    blasterCarbine: {
         "name": "Blaster Carbine",
         "category": "Blasters",
         "damage": 5,
@@ -98,7 +98,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    repeatingBlaster: {
         "name": "Repeating Blaster (Standard)",
         "category": "Blasters",
         "damage": 6,
@@ -112,7 +112,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    repeatingBlasterTripod: {
         "name": "Repeating Blaster (Tripod-Mounted)",
         "category": "Heavy Blasters",
         "damage": 6,
@@ -126,7 +126,7 @@ const WEAPONS = [
         "assembled": true,
         "crew": true
     },
-    {
+    mediumRepeatingBlaster: {
         "name": "Medium Repeating Blaster",
         "category": "Heavy Blasters",
         "damage": 7,
@@ -140,7 +140,7 @@ const WEAPONS = [
         "assembled": true,
         "crew": true
     },
-    {
+    heavyRepeatingBlaster: {
         "name": "Heavy Repeating Blaster",
         "category": "Heavy Blasters",
         "damage": 8,
@@ -154,7 +154,7 @@ const WEAPONS = [
         "assembled": true,
         "crew": true
     },
-    {
+    crossbow: {
         "name": "Crossbow",
         "category": "Archaic Weapons",
         "damage": 3,
@@ -168,7 +168,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    longbow: {
         "name": "Longbow",
         "category": "Archaic Weapons",
         "damage": 3,
@@ -182,7 +182,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    blackPowderPistol: {
         "name": "Black Powder Pistol",
         "category": "Archaic Weapons",
         "damage": 3,
@@ -196,7 +196,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    musket: {
         "name": "Musket",
         "category": "Archaic Weapons",
         "damage": 3,
@@ -210,7 +210,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    rifle: {
         "name": "Rifle",
         "category": "Archaic Weapons",
         "damage": 3,
@@ -224,7 +224,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    submachinegun: {
         "name": "Submachinegun",
         "category": "Archaic Weapons",
         "damage": 4,
@@ -238,7 +238,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    bowcaster: {
         "name": "Bowcaster",
         "category": "Archaic Weapons",
         "damage": 4,
@@ -252,7 +252,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    grenade: {
         "name": "Grenade",
         "category": "Grenades",
         "damage": 4,
@@ -266,7 +266,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    thermalDetonator: {
         "name": "Thermal Detonator",
         "category": "Grenades",
         "damage": 8,
@@ -280,7 +280,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    hands: {
         "name": "Hands",
         "category": "Melee Weapons",
         "damage": 0,
@@ -294,7 +294,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    club: {
         "name": "Club",
         "category": "Melee Weapons",
         "damage": 1,
@@ -308,7 +308,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    gaderffii: {
         "name": "Gaderffii",
         "category": "Melee Weapons",
         "damage": 1,
@@ -322,7 +322,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    spear: {
         "name": "Spear",
         "category": "Melee Weapons",
         "damage": 1,
@@ -336,7 +336,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    vibroaxe: {
         "name": "Vibroaxe",
         "category": "Melee Weapons",
         "damage": 2,
@@ -350,7 +350,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    vibroblade: {
         "name": "Vibroblade",
         "category": "Melee Weapons",
         "damage": 2,
@@ -364,7 +364,7 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     },
-    {
+    lightsaber: {
         "name": "Lightsaber",
         "category": "Melee Weapons",
         "damage": 5,
@@ -378,4 +378,4 @@ const WEAPONS = [
         "assembled": false,
         "crew": false
     }
-]
+};

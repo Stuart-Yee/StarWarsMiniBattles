@@ -42,8 +42,7 @@ function addGroupedOptions(select, groups) {
 
 function getWeaponGroups() {
     const categories = {};
-    WEAPONS.forEach((weapon, weaponId) => {
-        if (!weapon) return;
+    Object.entries(WEAPONS).forEach(([weaponId, weapon]) => {
         categories[weapon.category] ??= [];
         categories[weapon.category].push([weaponId, `${weapon.name} (${weapon.cost})`]);
     });
@@ -84,8 +83,8 @@ function buildSquadForm() {
     attributesContainer.append(...ATTRIBUTES.map(createAttributeElement));
     addGroupedOptions(optionalSkillSelect, getSquadSkillGroups(skill => !skill.defaultFor.includes("squad")));
     addGroupedOptions(weaponSelect, getWeaponGroups());
-    ARMOR.forEach((armor, armorId) => {
-        if (armor) armorSelect.add(new Option(`${armor.name} (${armor.cost})`, armorId));
+    Object.entries(ARMOR).forEach(([armorId, armor]) => {
+        armorSelect.add(new Option(`${armor.name} (${armor.cost})`, armorId));
     });
 }
 
@@ -140,7 +139,7 @@ function readSquadForm() {
     const specialists = [...specialistsContainer.children].map(element => ({
         "skill": element.querySelector(".specialistSkill").value,
         "raise": readNumber(element.querySelector(".specialistRaise")),
-        "equipment": Number(element.querySelector(".specialistEquipment").value) || null
+        "equipment": element.querySelector(".specialistEquipment").value || null
     }));
 
     return {
@@ -152,7 +151,7 @@ function readSquadForm() {
         "attributes": attributes,
         "skillRaises": skillRaises,
         "weaponsEquipment": [...selectedWeaponIds],
-        "armor": Number(armorSelect.value) || null,
+        "armor": armorSelect.value || null,
         "commander": { "commandRaise": readNumber(commandRaiseInput) },
         "specialists": specialists
     };
@@ -333,7 +332,7 @@ document.getElementById("add-optional-skill").addEventListener("click", () => {
 });
 
 document.getElementById("add-weapon").addEventListener("click", () => {
-    const weaponId = Number(weaponSelect.value);
+    const weaponId = weaponSelect.value;
     if (selectedWeaponIds.includes(weaponId)) return;
     selectedWeaponIds.push(weaponId);
     renderSelectedWeapons();
@@ -342,7 +341,7 @@ document.getElementById("add-weapon").addEventListener("click", () => {
 selectedWeaponsList.addEventListener("click", event => {
     const button = event.target.closest(".removeWeapon");
     if (!button) return;
-    selectedWeaponIds = selectedWeaponIds.filter(id => id !== Number(button.dataset.weaponId));
+    selectedWeaponIds = selectedWeaponIds.filter(id => id !== button.dataset.weaponId);
     renderSelectedWeapons();
 });
 
