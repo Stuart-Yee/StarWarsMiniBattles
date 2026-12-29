@@ -129,6 +129,11 @@ function renderPhase() {
         button.classList.toggle("currentPhase", button.dataset.phase === state.phase);
     });
 }
+
+document.getElementById("phase-create").addEventListener("click", startOver);
+document.getElementById("show-add-force").addEventListener("click", showAddForceForm);
+document.getElementById("start-over").addEventListener("click", startOver);
+
 loadState();
 renderForces();
 renderPhase();
