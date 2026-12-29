@@ -57,6 +57,7 @@ function createUnitElement(unit) {
     unitElement.id = `unit-${unit.id}`;
     unitElement.dataset.unitId = unit.id;
     unitElement.querySelector(".editUnit").hidden = state.phase !== "setup";
+    unitElement.querySelector(".deleteUnit").hidden = state.phase !== "setup";
     const details = unitElement.querySelector(".unitDetails");
     if (unit.type === "squad") {
         details.append(createSquadElement(unit.recordSheet.stats));
@@ -98,16 +99,25 @@ function renderForces() {
 }
 
 document.getElementById("forces").addEventListener("click", event => {
-    const button = event.target.closest(".addUnit, .editUnit");
+    const button = event.target.closest(".addUnit, .editUnit, .deleteUnit");
     if (!button) return;
     const forceId = Number(button.closest(".forceElement").dataset.forceId);
     const force = state.forces.find(force => force.id === forceId);
     if (button.matches(".addUnit")) {
         showAddSquadForm(force);
-    } else {
+    } else if (button.matches(".editUnit")){
         const unitId = Number(button.closest(".unitElement").dataset.unitId);
         const unit = force.units.find(unit => unit.id === unitId);
         if (unit.type === "squad") showEditSquadForm(unit);
+    } else if (button.matches(".deleteUnit")) {
+        const unitId = Number(button.closest(".unitElement").dataset.unitId);
+        const unit = force.units.find(unit => unit.id === unitId);
+        if (confirm(`Do you really want to delete ${unit.recordSheet.stats.squadName}? It will be deleted forever.`)) {
+            //message only supports squad schema
+            if (unit === squadBeingEdited) closeSquadForm();
+            deleteUnit(force, unit.id);
+            renderForces();
+        }
     }
 });
 

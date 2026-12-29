@@ -4,8 +4,8 @@
   - In `stateManagement.js`. Call `saveState()` after each state change. Includes Start Over, which clears everything after a confirm.
 - [ ] **FEAT** - Export/import state
   - Download the whole `state` as a JSON file and load it back later. Include a version number, check the file before replacing anything, and confirm before overwriting current forces. Call `closeSquadForm()` before replacing `state`, as `startOver()` does.
-- [ ] **FEAT** - Delete a squad
-  - Decide what happens if the squad is open in the form (simplest: close the form).
+- [x] **FEAT** - Delete a squad
+  - `deleteUnit()` in `unitManagement.js` works for any unit type, but the confirm message only supports squads. Closes the form if the deleted squad is open in it.
 - [x] **BUGFIX** - Spacetrooper armor cost fix
   - Changed from 10 to 50 SGP in `armor.js`.
 - [ ] **FEAT** - Write-in skills
