@@ -60,7 +60,7 @@ function createUnitElement(unit, cost) {
     const unitElement = cloneTemplate("unitTemplate");
     unitElement.id = `unit-${unit.id}`;
     unitElement.dataset.unitId = unit.id;
-    unitElement.querySelector(".unitName").textContent = unit.recordSheet.stats.squadName;
+    unitElement.querySelector(".unitName").textContent = unit.name;
     unitElement.querySelector(".unitType").textContent = unitType;
     unitElement.querySelector(".unitCost").textContent = `SGP Cost: ${cost}`;
     unitElement.querySelector(".editUnit").hidden = state.phase !== "setup";
@@ -116,8 +116,7 @@ document.getElementById("forces").addEventListener("click", event => {
     } else if (button.matches(".deleteUnit")) {
         const unitId = Number(button.closest(".unitElement").dataset.unitId);
         const unit = force.units.find(unit => unit.id === unitId);
-        if (confirm(`Do you really want to delete ${unit.recordSheet.stats.squadName}? It will be deleted forever.`)) {
-            //message only supports squad schema
+        if (confirm(`Do you really want to delete ${unit.name}? It will be deleted forever.`)) {
             if (unit === squadBeingEdited) closeSquadForm();
             deleteUnit(force, unit.id);
             renderForces();
