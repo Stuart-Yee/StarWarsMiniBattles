@@ -1,9 +1,9 @@
 # Squad Builder Tickets
 
-- [ ] **FEAT** - Save to localStorage
-  - Save after each state change and load at startup.
+- [x] **FEAT** - Save to localStorage
+  - In `stateManagement.js`. Call `saveState()` after each state change. Includes Start Over, which clears everything after a confirm.
 - [ ] **FEAT** - Export/import state
-  - Download the whole `state` as a JSON file and load it back later. Include a version number, check the file before replacing anything, and confirm before overwriting current forces.
+  - Download the whole `state` as a JSON file and load it back later. Include a version number, check the file before replacing anything, and confirm before overwriting current forces. Call `closeSquadForm()` before replacing `state`, as `startOver()` does.
 - [ ] **FEAT** - Delete a squad
   - Decide what happens if the squad is open in the form (simplest: close the form).
 - [x] **BUGFIX** - Spacetrooper armor cost fix
