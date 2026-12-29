@@ -14,7 +14,8 @@
   - Book rules and cost to be defined. See `HOUSE_RULES.md` for half-cost specializations and the Repeating Blaster requirement.
 - [ ] **FEAT** - Duplicate a squad
   - The copy needs its own ID and its own copy of the stats.
-- [ ] **FEAT** - Display SGP total for each force
+- [x] **FEAT** - Display SGP total for each force
+  - Costs are calculated on each render, never stored. New unit types need a branch in `calculateUnitCost()`.
 - [ ] **FEAT** - Display weapon/equipment details on card
   - Damage should include STR or Control where it applies.
 - [ ] **FEAT** - Calculate Walk Rate and Run Rate
@@ -23,6 +24,8 @@
   - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
 - [x] **CHORE** - Update to text keys for weapons and armor
   - Squads now store keys such as `blasterRifle`. Never rename a key once games are saved.
+- [ ] **CHORE** - Move unit name out of the squad stats
+  - Use `unit.name` instead of `recordSheet.stats.squadName`, so shared code (card heading, delete message) works for every unit type. Do before any hero work. Squads already saved need converting in `loadState()`, or a Start Over.
 - [ ] **CHORE** - Update `schema.json`
   - Match what squads actually store.
 - [x] **CHORE** - Delete `weapons.json`

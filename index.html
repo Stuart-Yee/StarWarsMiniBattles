@@ -41,10 +41,13 @@
                 <form id="add-squad-form">
                     <h2 id="add-squad-heading">Add squad</h2>
                     <div class="formFields">
-                        <label>Squad name <input type="text" id="squadName" required pattern=".*\S.*" title="Enter a name"></label>
-                        <label>Troop type <input type="text" id="troopType" required pattern=".*\S.*" title="Enter a troop type"></label>
+                        <label>Squad name <input type="text" id="squadName" required pattern=".*\S.*"
+                                title="Enter a name"></label>
+                        <label>Troop type <input type="text" id="troopType" required pattern=".*\S.*"
+                                title="Enter a troop type"></label>
                         <label>Quality <select id="troopQuality"></select></label>
-                        <label>Number in squad <input type="number" id="numberInSquad" min="1" value="10" required></label>
+                        <label>Number in squad <input type="number" id="numberInSquad" min="1" value="10"
+                                required></label>
                         <label>Move <input type="number" id="move" min="0" value="10" required></label>
                     </div>
                     <fieldset>
@@ -101,6 +104,7 @@
         <div class="forceElement">
             <div class="forceBar">
                 <h2 class="forceName"></h2>
+                <span class="forceTotalSGPCost"></span>
                 <button type="button" class="addUnit">Add Unit</button>
             </div>
             <div class="unitsArray"></div>
@@ -108,7 +112,13 @@
     </template>
     <template id="unitTemplate">
         <div class="unitElement">
+            <div class="unitHeading">
+                <h3 class="unitName"></h3>
+                <span class="unitType"></span>
+                <span class="unitCost"></span>
+            </div>
             <div class="unitDetails"></div>
+
             <button type="button" class="editUnit">Edit</button>
             <button type="button" class="deleteUnit">Delete</button>
             <!-- this will use the squadTemplate and other unit type templates for Heroes, Droids, Vehicles and Creatures -->
@@ -116,11 +126,8 @@
     </template>
     <template id="squadTemplate">
         <div class="squadElement">
-            <div class="squadHeading">
-                <h3 class="squadName"></h3>
-                <span class="squadCost"></span>
-            </div>
-            <p class="largeUnitAttr"><span class="numberInSquad"></span> <span class="troopQuality"></span> <span class="troopType"></span>, Move <span class="move"></span></p>
+            <p class="largeUnitAttr"><span class="numberInSquad"></span> <span class="troopQuality"></span> <span
+                    class="troopType"></span>, Move <span class="move"></span></p>
             <p class="attributeScores"></p>
             <p>Skills: <span class="raisedSkills"></span></p>
             <p>Weapons: <span class="weapons"></span></p>
