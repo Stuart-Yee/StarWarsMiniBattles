@@ -143,7 +143,7 @@ function readSquadForm() {
     }));
 
     return {
-        "squadName": squadNameInput.value.trim(),
+        "name": squadNameInput.value.trim(), // stored on the unit, not in its stats
         "troopType": troopTypeInput.value.trim(),
         "troopQuality": troopQualitySelect.value,
         "numberInSquad": readNumber(numberInSquadInput),
@@ -237,10 +237,10 @@ function showEditSquadForm(squad) {
     if (squad !== squadBeingEdited) {
         if (!confirmDiscardChanges()) return;
         resetSquadForm();
-        fillSquadForm(squad.recordSheet.stats);
+        fillSquadForm(squad);
         squadBeingEdited = squad;
     }
-    showSquadForm(`Edit ${squad.recordSheet.stats.squadName}`);
+    showSquadForm(`Edit ${squad.name}`);
 }
 
 // Returns true if it is safe to replace what is on the form
@@ -249,9 +249,10 @@ function confirmDiscardChanges() {
     return !hasChanges || confirm("Discard unsaved changes to this squad?");
 }
 
-// The reverse of readSquadForm: puts a squad's stats into the form
-function fillSquadForm(stats) {
-    squadNameInput.value = stats.squadName;
+// The reverse of readSquadForm: puts a squad's name and stats into the form
+function fillSquadForm(squad) {
+    const { stats } = squad.recordSheet;
+    squadNameInput.value = squad.name;
     troopTypeInput.value = stats.troopType;
     troopQualitySelect.value = stats.troopQuality;
     numberInSquadInput.value = stats.numberInSquad;
@@ -299,10 +300,11 @@ function closeSquadForm() {
     turnSequence.hidden = false;
 }
 
-function createSquad(stats) {
+function createSquad(name, stats) {
     return {
         "id": state.nextUnitId++,
         "type": "squad",
+        "name": name,
         "recordSheet": { "stats": stats }
     };
 }
@@ -311,11 +313,13 @@ squadForm.addEventListener("input", updateSquadForm);
 
 squadForm.addEventListener("submit", event => {
     event.preventDefault();
+    const { name, ...stats } = readSquadForm();
     let squad = squadBeingEdited;
     if (squad) {
-        squad.recordSheet.stats = readSquadForm();
+        squad.name = name;
+        squad.recordSheet.stats = stats;
     } else {
-        squad = createSquad(readSquadForm());
+        squad = createSquad(name, stats);
         squadFormForce.units.push(squad);
     }
     saveState();

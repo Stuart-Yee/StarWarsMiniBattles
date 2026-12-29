@@ -17,10 +17,21 @@ function loadState() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) return;
     try {
-        state = {...state, ...JSON.parse(saved)};
+        const loaded = {...state, ...JSON.parse(saved)};
+        moveSquadNames(loaded.forces);
+        state = loaded;
     } catch (error) {
         console.error("Could not load saved state", error);
     }
+}
+
+// Older saves kept a squad's name in its stats. It now belongs to the unit.
+function moveSquadNames(forces) {
+    forces.forEach(force => force.units.forEach(unit => {
+        const { stats } = unit.recordSheet;
+        unit.name ??= stats.squadName;
+        delete stats.squadName;
+    }));
 }
 
 function refreshState() {

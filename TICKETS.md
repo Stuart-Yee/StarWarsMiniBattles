@@ -5,7 +5,7 @@
 - [ ] **FEAT** - Export/import state
   - Download the whole `state` as a JSON file and load it back later. Include a version number, check the file before replacing anything, and confirm before overwriting current forces. Call `closeSquadForm()` before replacing `state`, as `startOver()` does.
 - [x] **FEAT** - Delete a squad
-  - `deleteUnit()` in `unitManagement.js` works for any unit type, but the confirm message only supports squads. Closes the form if the deleted squad is open in it.
+  - `deleteUnit()` in `unitManagement.js` works for any unit type. Closes the form if the deleted squad is open in it.
 - [x] **BUGFIX** - Spacetrooper armor cost fix
   - Changed from 10 to 50 SGP in `armor.js`.
 - [ ] **FEAT** - Write-in skills
@@ -24,8 +24,8 @@
   - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
 - [x] **CHORE** - Update to text keys for weapons and armor
   - Squads now store keys such as `blasterRifle`. Never rename a key once games are saved.
-- [ ] **CHORE** - Move unit name out of the squad stats
-  - Use `unit.name` instead of `recordSheet.stats.squadName`, so shared code (card heading, delete message) works for every unit type. Do before any hero work. Squads already saved need converting in `loadState()`, or a Start Over.
+- [x] **CHORE** - Move unit name out of the squad stats
+  - Every unit has `unit.name`, so shared code (card heading, delete message) works for any type. `loadState()` converts older saves.
 - [ ] **CHORE** - Update `schema.json`
   - Match what squads actually store.
 - [x] **CHORE** - Delete `weapons.json`
