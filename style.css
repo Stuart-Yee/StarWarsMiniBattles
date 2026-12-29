@@ -175,6 +175,24 @@
     color: white;
 }
 
+.deleteUnit {
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid #9d2b1f;
+    border-radius: 4px;
+    background: white;
+    color: #9d2b1f;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.deleteUnit:hover,
+.deleteUnit:focus-visible {
+    background: #9d2b1f;
+    color: white;
+}
+
 /* ---------- Squad form ---------- */
 
 /* Lets the hidden attribute win over any display value set below */
