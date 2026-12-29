@@ -129,21 +129,35 @@
     border-top: 1px solid #ccc;
 }
 
-.squadHeading {
-    display: flex;
-    justify-content: space-between;
+/* name on its own line, then type on the left and cost on the right */
+.unitHeading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
-    gap: 1rem;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #b8c4d6;
+    border-left: 4px solid #1f3a5f;
+    border-radius: 4px;
+    background: #e8edf5;
 }
 
-.squadName {
+.unitName {
+    grid-column: 1 / -1; /* takes the whole first line */
     margin: 0;
-    font-size: 1rem;
+    color: #1f3a5f;
+    font-size: 1.1rem;
     overflow-wrap: anywhere;
 }
 
-.squadCost {
-    flex-shrink: 0;
+.unitType {
+    color: #4a5a70;
+    font-size: 0.9rem;
+}
+
+.unitCost {
+    font-size: 0.9rem;
     font-weight: bold;
 }
 

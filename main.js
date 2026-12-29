@@ -42,20 +42,27 @@ function createForce(name) {
 }
 
 function createForceElement(f) {
+    const unitCosts = f.units.map(u=>calculateUnitCost(u));
+    const totalSGPCost = unitCosts.reduce((acc, cur)=>acc+cur,0);
     const template = document.getElementById("forceTemplate");
     const forceElement = template.content.querySelector(".forceElement").cloneNode(true);
     forceElement.id = `force-${f.id}`;
     forceElement.dataset.forceId = f.id;
     forceElement.querySelector(".forceName").textContent = f.name;
+    forceElement.querySelector(".forceTotalSGPCost").textContent = `Total SGP: ${totalSGPCost}`;
     forceElement.querySelector(".addUnit").hidden = state.phase !== "setup";
-    forceElement.querySelector(".unitsArray").replaceChildren(...f.units.map(createUnitElement));
+    forceElement.querySelector(".unitsArray").replaceChildren(...f.units.map((u, i)=>{return createUnitElement(u, unitCosts[i])}));
     return forceElement;
 }
 
-function createUnitElement(unit) {
+function createUnitElement(unit, cost) {
+    const unitType = unit.type.charAt(0).toUpperCase() + unit.type.slice(1);
     const unitElement = cloneTemplate("unitTemplate");
     unitElement.id = `unit-${unit.id}`;
     unitElement.dataset.unitId = unit.id;
+    unitElement.querySelector(".unitName").textContent = unit.recordSheet.stats.squadName;
+    unitElement.querySelector(".unitType").textContent = unitType;
+    unitElement.querySelector(".unitCost").textContent = `SGP Cost: ${cost}`;
     unitElement.querySelector(".editUnit").hidden = state.phase !== "setup";
     unitElement.querySelector(".deleteUnit").hidden = state.phase !== "setup";
     const details = unitElement.querySelector(".unitDetails");
@@ -76,9 +83,6 @@ function createSquadElement(stats) {
         const carrying = equipment ? ` with ${WEAPONS[equipment].name}` : "";
         return `${SKILLS[skill].name} ${score}${carrying}`;
     });
-
-    setText(".squadName", stats.squadName);
-    setText(".squadCost", `${calculateSquadCost(stats)} SGP`);
     setText(".numberInSquad", stats.numberInSquad);
     setText(".troopQuality", TROOP_QUALITIES[stats.troopQuality].name);
     setText(".troopType", stats.troopType);

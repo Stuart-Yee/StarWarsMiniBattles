@@ -53,6 +53,13 @@ function calculateSquadCost(stats) {
     return baseSquadCost + commanderCost + specialistCost;
 }
 
+function calculateUnitCost(unit) {
+    if (unit.type === "squad") {
+        return calculateSquadCost(unit.recordSheet.stats);
+    }
+    return 0;
+}
+
 
 const TEST_SQUAD = {
     "troopQuality": "E",
