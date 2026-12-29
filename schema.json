@@ -1,155 +1,92 @@
 {
-    "forces": [
-        {
-            "name": "$str",
-            "affiliation": "$str",
-            "units": [
-                {
-                    "type": "squad",
-                    "recordSheet": {
-                        "stats": {
-                            "squadName": "$str",
-                            "troopType": "$str",
-                            "troopQuality": {
-                                "value": "$enum",
-                                "values": [
+    "_about": "The shape of the app's saved state, for reference only. The app does not read this file. Costs, scores, walk/run rates and starting morale are calculated, never stored.",
+    "_notation": {
+        "$str": "any text",
+        "$int": "a whole number",
+        "$enum": "one of the listed values",
+        "$skillKey": "a key from SKILLS in attributesAndSkills.js, such as blaster",
+        "$weaponKey": "a key from WEAPONS in weapons.js, such as blasterRifle",
+        "$armorKey": "a key from ARMOR in armor.js, such as stormtrooper",
+        "|null": "may also be null"
+    },
+    "state": {
+        "phase": { "value": "$enum", "values": ["setup", "battle"] },
+        "nextForceId": "$int",
+        "nextUnitId": "$int",
+        "forces": [
+            {
+                "id": "$int",
+                "name": "$str",
+                "affiliation": "$str",
+                "units": [
+                    {
+                        "id": "$int",
+                        "type": { "value": "$enum", "values": ["squad"] },
+                        "name": "$str",
+                        "recordSheet": {
+                            "stats": {
+                                "troopType": "$str",
+                                "troopQuality": { "value": "$enum", "values": ["A", "V", "E"] },
+                                "numberInSquad": "$int",
+                                "move": "$int",
+                                "attributes": {
+                                    "DEX": "$int",
+                                    "KNO": "$int",
+                                    "MEC": "$int",
+                                    "PER": "$int",
+                                    "STR": "$int",
+                                    "TEC": "$int"
+                                },
+                                "skillRaises": { "$skillKey": "$int" },
+                                "weaponsEquipment": ["$weaponKey"],
+                                "armor": "$armorKey|null",
+                                "commander": { "commandRaise": "$int" },
+                                "specialists": [
                                     {
-                                        "display": "A",
-                                        "cost": 0
-                                    },
-                                    {
-                                        "display": "V",
-                                        "cost": 10
-                                    },
-                                    {
-                                        "display": "E",
-                                        "cost": 20
+                                        "skill": "$skillKey",
+                                        "raise": "$int",
+                                        "equipment": "$weaponKey|null"
                                     }
                                 ]
-                            },
-                            "move": 1,
-                            "attrsSkills": [
-                                {
-                                    "attribute": {
-                                        "value": "$enum",
-                                        "values": [
-                                            {
-                                                "display": "DEX"
-                                            },
-                                            {
-                                                "display": "KNO"
-                                            },
-                                            {
-                                                "display": "MEC"
-                                            },
-                                            {
-                                                "display": "PER"
-                                            },
-                                            {
-                                                "display": "STR"
-                                            },
-                                            {
-                                                "display": "TEC"
-                                            }
-                                        ]
-                                    },
-                                    "cost": 1,
-                                    "baseScore": 1,
-                                    "modifiedByArmor": true,
-                                    "armorMod": 1,
-                                    "armorModType": {
-                                        "value": "$enum",
-                                        "values": [
-                                            "allChecks",
-                                            "damageResistance"
-                                        ]
-                                    },
-                                    "modifiedScore": 1,
-                                    "skills": [
-                                        {
-                                            "display": "$str",
-                                            "cost": 1,
-                                            "armorMod": 1,
-                                            "modifiedScore": 1
-                                        }
-                                    ]
-                                }
-                            ],
-                            "walk": 1,
-                            "run": 1,
-                            "command": 1,
-                            "numberInSquad": 1,
-                            "weaponsEquipment": ["$intWeaponID"],
-                            "armor": "$intArmorId",
-                            "commander": {
-                                "displayId": "$str",
-                                "id": 1,
-                                "command": 1,
-                                "cost": 1
-                            },
-                            "specialists": [
-                                {
-                                    "displayId": "$str",
-                                    "id": 1,
-                                    "skill": {
-                                        "name": "$str",
-                                        "baseScore": 1,
-                                        "cost": 1,
-                                        "modifiedScore": 1
-                                    },
-                                    "weapon": "$intWeaponID"
-                                }
-                            ],
-                            "regularTroops": [
-                                {
-                                    "displayId": "$str",
-                                    "id": 1
-                                }
-                            ],
-                            "miscCosts": [
-                                {
-                                    "description": "$str",
-                                    "cost": 1,
-                                    "costPerUnit": true
-                                }
-                            ],
-                            "startingMorale": 1,
-                            "totalSGPCost": 1
-                        },
-                        "status": {
-                            "moraleScore": 1,
-                            "moraleMap": [
-                                "Broken",
-                                "Demoralized",
-                                "Shaken",
-                                "Shaken",
-                                "Steady",
-                                "Steady",
-                                "Steady",
-                                "Steady",
-                                "Steady",
-                                "Steady"
-                            ],
-                            "moraleValue": "$moraleMap",
-                            "command": 1,
-                            "troops": [
-                                {
-                                    "displayId": "$str",
-                                    "condition": {
-                                        "value": "$enum",
-                                        "values": [
-                                            "Good",
-                                            "Wounded",
-                                            "Incapacitated"
-                                        ]
-                                    },
-                                    "inCloseCombat": true
-                                }
-                            ]
+                            }
                         }
                     }
+                ]
+            }
+        ]
+    },
+    "_planned": {
+        "_about": "Ideas that are not built yet. Move each one into state above once the app stores it.",
+        "recordSheet.stats.miscCosts": [
+            {
+                "description": "$str",
+                "cost": "$int",
+                "costPerUnit": true
+            }
+        ],
+        "recordSheet.status": {
+            "moraleScore": "$int",
+            "command": "$int",
+            "troops": [
+                {
+                    "displayId": "$str",
+                    "role": { "value": "$enum", "values": ["commander", "specialist", "regular"] },
+                    "condition": { "value": "$enum", "values": ["Good", "Wounded", "Incapacitated"] },
+                    "inCloseCombat": true
                 }
             ]
-        }
-    ]
+        },
+        "moraleMap": [
+            "Broken",
+            "Demoralized",
+            "Shaken",
+            "Shaken",
+            "Steady",
+            "Steady",
+            "Steady",
+            "Steady",
+            "Steady",
+            "Steady"
+        ]
+    }
 }
