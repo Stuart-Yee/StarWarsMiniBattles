@@ -26,7 +26,7 @@
   - Squads now store keys such as `blasterRifle`. Never rename a key once games are saved.
 - [x] **CHORE** - Move unit name out of the squad stats
   - Every unit has `unit.name`, so shared code (card heading, delete message) works for any type. `loadState()` converts older saves.
-- [ ] **CHORE** - Update `schema.json`
-  - Match what squads actually store.
+- [x] **CHORE** - Update `schema.json`
+  - Matches what the app saves. Ideas for later, such as battle status, are under `_planned`. Update it whenever a unit stores something new.
 - [x] **CHORE** - Delete `weapons.json`
   - Was an unused copy of `weapons.js`.
