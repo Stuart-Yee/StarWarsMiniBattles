@@ -318,6 +318,7 @@ squadForm.addEventListener("submit", event => {
         squad = createSquad(readSquadForm());
         squadFormForce.units.push(squad);
     }
+    saveState();
     renderForces();
     closeSquadForm();
     document.getElementById(`unit-${squad.id}`).scrollIntoView({ block: "nearest" });

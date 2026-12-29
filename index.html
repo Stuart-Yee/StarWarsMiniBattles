@@ -10,6 +10,7 @@
     <script src="armor.js" defer></script>
     <script src="attributesAndSkills.js" defer></script>
     <script src="unitCostCalculator.js" defer></script>
+    <script src="stateManagement.js" defer></script>
     <script src="squadBuilder.js" defer></script>
     <script src="main.js" defer></script>
 </head>
@@ -20,11 +21,11 @@
             <p>Star Wars Miniatures Battles</p>
         </div>
         <div id="phase">
-            <button data-phase="setup">Create Forces</button>
+            <button data-phase="setup" onclick="startOver()">Create Forces</button>
             <button data-phase="battle">Start Battle</button>
         </div>
         <div id="actions">
-            <button onclick="showAddForceForm()">Add Force</button>
+            <button onclick="showAddForceForm()">Add Force</button><button onclick="startOver()">Start Over</button>
             <div id="add-force" hidden>
                 <form id="add-force-form">
                     <p><label>Force name: <input type="text" id="forceName" required></label></p>

@@ -1,10 +1,3 @@
-const state = {
-    "phase": "setup",
-    "nextForceId": 1,
-    "nextUnitId": 1,
-    "forces": []
-}
-
 const addForceContainer = document.getElementById("add-force");
 const addForceForm = document.getElementById("add-force-form");
 const forceNameInput = document.getElementById("forceName");
@@ -19,10 +12,20 @@ addForceForm.addEventListener("submit", event => {
     }
     const force = createForce(forceName);
     state.forces.push(force);
+    saveState();
     renderForces();
     addForceForm.reset();
     addForceContainer.hidden = true;
 });
+
+function startOver() {
+    if (confirm("This will erase all of your forces, their units, and game history. Delete?")) {
+        closeSquadForm();
+        refreshState();
+        renderPhase();
+        renderForces();
+    }
+}
 
 function showAddForceForm() {
     addForceContainer.hidden = false;
@@ -113,7 +116,8 @@ function renderPhase() {
         button.classList.toggle("currentPhase", button.dataset.phase === state.phase);
     });
 }
-
+loadState();
+renderForces();
 renderPhase();
 
 // DEBUG stuff
