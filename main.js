@@ -157,10 +157,39 @@ function renderPhase() {
     });
 }
 
+async function importFileAndReplace(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const previousState = state;
+    try {
+        const newState = parseImport(await file.text());
+        if (!confirm("Importing this file will replace all of your current game data. You will not be able to recover it. Are you sure you want to proceed?")) return;
+        closeSquadForm();
+        replaceState(newState);
+        renderPhase();
+        renderForces();
+        saveState();
+    } catch(error) {
+        replaceState(previousState);
+        renderPhase();
+        renderForces();
+        console.error("Could not import the file", error, error.cause);
+        alert(`Dank farrik! The file could not be imported: ${error.message}`);
+    } finally {
+        importFileInput.value = "";
+    }
+
+}
+
+const importFileInput = document.getElementById("import-file");
+
+importFileInput.addEventListener("change", importFileAndReplace);
+
 document.getElementById("phase-create").addEventListener("click", startOver);
 document.getElementById("show-add-force").addEventListener("click", showAddForceForm);
 document.getElementById("start-over").addEventListener("click", startOver);
 document.getElementById("download").addEventListener("click", downloadState);
+document.getElementById("import").addEventListener("click", () => importFileInput.click());
 
 loadState();
 renderForces();
