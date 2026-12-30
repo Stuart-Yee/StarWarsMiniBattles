@@ -26,11 +26,15 @@
             <p>Star Wars Miniatures Battles</p>
         </div>
         <div id="phase">
-            <button data-phase="setup" onclick="startOver()">Create Forces</button>
-            <button data-phase="battle">Start Battle</button>
+            <button data-phase="setup" id="phase-create">Create Forces</button>
+            <button data-phase="battle" id="phase-battle">Start Battle</button>
         </div>
         <div id="actions">
-            <button onclick="showAddForceForm()">Add Force</button><button onclick="startOver()">Start Over</button>
+            <button id="show-add-force">Add Force</button>
+            <button id="download">Download Game Data</button>
+            <button id="import">Import Game Data</button>
+            <input type="file" id="import-file" accept=".json" hidden>
+            <button id="start-over">Start Over</button>
             <div id="add-force" hidden>
                 <form id="add-force-form">
                     <p><label>Force name: <input type="text" id="forceName" required></label></p>
