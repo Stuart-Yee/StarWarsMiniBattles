@@ -10,6 +10,8 @@ const numberInSquadInput = document.getElementById("numberInSquad");
 const moveInput = document.getElementById("move");
 const attributesContainer = document.getElementById("attributes");
 const optionalSkillSelect = document.getElementById("optionalSkill");
+const specializationSkillSelect = document.getElementById("specializationSkill");
+const specializationNameInput = document.getElementById("specializationName");
 const squadEquipmentPicker = document.getElementById("squad-equipment");
 const armorSelect = document.getElementById("armorSelect");
 const commandRaiseInput = document.getElementById("commandRaise");
@@ -74,12 +76,22 @@ function createAttributeElement(attr) {
     return attributeElement;
 }
 
+// The browser offers these while typing in any input whose list attribute has this ID
+function createSuggestionList([skillId, names]) {
+    const list = document.createElement("datalist");
+    list.id = `suggestions-${skillId}`;
+    list.append(...names.map(name => new Option(name, name)));
+    return list;
+}
+
 function buildSquadForm() {
     Object.entries(TROOP_QUALITIES).forEach(([key, quality]) => {
         troopQualitySelect.add(new Option(`${quality.name} (${quality.cost})`, key));
     });
     attributesContainer.append(...ATTRIBUTES.map(createAttributeElement));
     addGroupedOptions(optionalSkillSelect, getSquadSkillGroups(skill => !skill.defaultFor.includes("squad")));
+    addGroupedOptions(specializationSkillSelect, getSquadSkillGroups());
+    attributesContainer.after(...Object.entries(SPECIALIZATION_SUGGESTIONS).map(createSuggestionList));
     addGroupedOptions(squadEquipmentPicker.querySelector(".equipmentSelect"), getWeaponGroups());
     Object.entries(ARMOR).forEach(([armorId, armor]) => {
         armorSelect.add(new Option(`${armor.name} (${armor.cost})`, armorId));
@@ -121,6 +133,24 @@ function readNumber(input) {
     return input.valueAsNumber || 0;
 }
 
+// The squad's own specializations. Like skills, only raised ones are stored.
+function readSpecializations() {
+    const specializations = {};
+    attributesContainer.querySelectorAll(".specializationRow").forEach(row => {
+        const { specializationId, skillId, name } = row.dataset;
+        const raise = readNumber(row.querySelector(".skillRaise"));
+        if (raise !== 0) specializations[specializationId] = { "skill": skillId, "name": name, "raise": raise };
+    });
+    return specializations;
+}
+
+// "blaster", or "blaster:Repeating Blaster" if the specialist has a specialization
+function readSpecialistSkill(element) {
+    const skillId = element.querySelector(".specialistSkill").value;
+    const specialization = element.querySelector(".specialistSpecialization").value.trim();
+    return specialization ? `${skillId}:${specialization}` : skillId;
+}
+
 // Repeats the key for each copy, e.g. ["grenade", "grenade"]
 // container: the squad's equipment picker, or a specialist
 function readEquipment(container) {
@@ -142,7 +172,7 @@ function readSquadForm() {
     });
 
     const specialists = [...specialistsContainer.children].map(element => ({
-        "skill": element.querySelector(".specialistSkill").value,
+        "skill": readSpecialistSkill(element),
         "raise": readNumber(element.querySelector(".specialistRaise")),
         "equipment": readEquipment(element)
     }));
@@ -155,6 +185,7 @@ function readSquadForm() {
         "move": readNumber(moveInput),
         "attributes": attributes,
         "skillRaises": skillRaises,
+        "specializations": readSpecializations(),
         "weaponsEquipment": readEquipment(squadEquipmentPicker),
         "armor": armorSelect.value || null,
         "commander": { "commandRaise": readNumber(commandRaiseInput) },
@@ -178,6 +209,9 @@ function updateSquadForm() {
     attributesContainer.querySelectorAll(".skillRow").forEach(row => {
         row.querySelector(".skillScore").textContent = formatSkillScore(stats, row.dataset.skillId);
     });
+    attributesContainer.querySelectorAll(".specializationRow").forEach(row => {
+        row.querySelector(".skillScore").textContent = formatSkillScore(stats, row.dataset.specializationId);
+    });
     document.getElementById("commander-score").textContent =
         formatSkillScore(stats, "command", stats.commander.commandRaise);
     [...specialistsContainer.children].forEach((element, index) => {
@@ -191,12 +225,50 @@ function updateSquadForm() {
     document.getElementById("run-rate").textContent = run;
     document.getElementById("armor-effect").textContent = describeArmorEffect(stats.armor);
 
+    // Suggest specializations that fit the chosen skill
+    specializationNameInput.setAttribute("list", `suggestions-${specializationSkillSelect.value}`);
+    [...specialistsContainer.children].forEach(element => {
+        const skillId = element.querySelector(".specialistSkill").value;
+        element.querySelector(".specialistSpecialization").setAttribute("list", `suggestions-${skillId}`);
+    });
+
     // Squad size includes the commander and specialists
     numberInSquadInput.min = 1 + stats.specialists.length;
     addSpecialistButton.disabled = stats.specialists.length >= MAX_SPECIALISTS;
 
     document.getElementById("trooper-cost").textContent = calculateTrooperCost(stats);
     document.getElementById("squad-cost").textContent = calculateSquadCost(stats);
+}
+
+// Adds a row under the parent skill's attribute
+function addSpecializationRow(skillId, name, raise = 0) {
+    const fullName = `${SKILLS[skillId].name}: ${name}`;
+    const row = cloneTemplate("specializationRowTemplate");
+    row.dataset.specializationId = `${skillId}:${name}`;
+    row.dataset.skillId = skillId;
+    row.dataset.name = name;
+    row.querySelector(".skillName").textContent = fullName;
+    row.querySelector(".skillRaise").value = raise;
+    row.querySelector(".removeSpecialization").setAttribute("aria-label", `Remove ${fullName}`);
+    attributesContainer.querySelector(`[data-attr="${SKILLS[skillId].attr}"]`)
+        .closest(".attributeElement").querySelector(".skillRows").append(row);
+    return row;
+}
+
+function addSpecializationFromPicker() {
+    const skillId = specializationSkillSelect.value;
+    const name = specializationNameInput.value.trim();
+    if (!name) {
+        specializationNameInput.focus();
+        return;
+    }
+    // Adding one that is already listed goes to its row instead
+    const existingRow = [...attributesContainer.querySelectorAll(".specializationRow")].find(row =>
+        row.dataset.skillId === skillId && row.dataset.name.toLowerCase() === name.toLowerCase());
+    const row = existingRow ?? addSpecializationRow(skillId, name);
+    specializationNameInput.value = "";
+    updateSquadForm();
+    row.querySelector(".skillRaise").select();
 }
 
 // Shows one row per item, with a count when there is more than one
@@ -281,9 +353,16 @@ function fillSquadForm(squad) {
         row.querySelector(".skillRaise").value = raise;
     });
 
+    // Older squads don't have any
+    Object.values(stats.specializations ?? {}).forEach(({ skill, name, raise }) => {
+        addSpecializationRow(skill, name, raise);
+    });
+
     stats.specialists.forEach(specialist => {
         const element = addSpecialist();
-        element.querySelector(".specialistSkill").value = specialist.skill;
+        const [skillId, ...specialization] = specialist.skill.split(":");
+        element.querySelector(".specialistSkill").value = skillId;
+        element.querySelector(".specialistSpecialization").value = specialization.join(":");
         element.querySelector(".specialistRaise").value = specialist.raise;
         renderEquipment(element, specialist.equipment);
     });
@@ -297,6 +376,7 @@ function resetSquadForm() {
     squadForm.reset();
     squadBeingEdited = null;
     specialistsContainer.replaceChildren();
+    attributesContainer.querySelectorAll(".specializationRow").forEach(row => row.remove());
     attributesContainer.querySelectorAll(".skillRow").forEach(row => {
         row.hidden = !SKILLS[row.dataset.skillId].defaultFor.includes("squad");
     });
@@ -346,6 +426,22 @@ document.getElementById("add-optional-skill").addEventListener("click", () => {
     const row = attributesContainer.querySelector(`[data-skill-id="${optionalSkillSelect.value}"]`);
     row.hidden = false;
     row.querySelector(".skillRaise").focus();
+});
+
+document.getElementById("add-specialization").addEventListener("click", addSpecializationFromPicker);
+
+// Enter adds the specialization instead of saving the squad
+specializationNameInput.addEventListener("keydown", event => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    addSpecializationFromPicker();
+});
+
+attributesContainer.addEventListener("click", event => {
+    const button = event.target.closest(".removeSpecialization");
+    if (!button) return;
+    button.closest(".specializationRow").remove();
+    updateSquadForm();
 });
 
 // Every equipment picker on the form, the squad's and the specialists', is handled here

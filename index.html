@@ -65,6 +65,11 @@
                             <label>Other skill <select id="optionalSkill"></select></label>
                             <button type="button" id="add-optional-skill">Add Skill</button>
                         </div>
+                        <div class="pickerRow">
+                            <label>Specialization of <select id="specializationSkill"></select></label>
+                            <label>Name <input type="text" id="specializationName" autocomplete="off"></label>
+                            <button type="button" id="add-specialization">Add Specialization</button>
+                        </div>
                     </fieldset>
                     <p id="movement-rates"><span class="statLabel">Walk Rate:</span> <span id="walk-rate"></span>", <span class="statLabel">Run Rate:</span> <span id="run-rate"></span>"</p>
                     <fieldset id="squad-equipment" class="equipmentPicker">
@@ -166,6 +171,17 @@
             <span class="skillScore score"></span>
         </label>
     </template>
+    <template id="specializationRowTemplate">
+        <div class="specializationRow">
+            <button type="button" class="removeSpecialization">&times;</button>
+            <label class="raiseRow">
+                <span class="skillName"></span>
+                <span>+</span>
+                <input type="number" class="skillRaise" min="0" value="0" required>
+                <span class="skillScore score"></span>
+            </label>
+        </div>
+    </template>
     <template id="equipmentItemTemplate">
         <li>
             <span class="equipmentName"></span>
@@ -174,7 +190,11 @@
     </template>
     <template id="specialistTemplate">
         <div class="specialistElement">
-            <label>Skill <select class="specialistSkill"></select></label>
+            <div class="specialistSkillRow">
+                <label>Skill <select class="specialistSkill"></select></label>
+                <label>Specialization (optional)
+                    <input type="text" class="specialistSpecialization" autocomplete="off"></label>
+            </div>
             <label class="raiseRow">
                 <span>Score</span>
                 <span>+</span>

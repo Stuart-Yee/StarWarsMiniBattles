@@ -1,5 +1,5 @@
 const STORAGE_KEY = "starwars-mini-battles-state";
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 3;
 const DEFAULT_FILE_NAME = "swmb-game-data.json";
 
 const NEW_STATE_TEMPLATE = {

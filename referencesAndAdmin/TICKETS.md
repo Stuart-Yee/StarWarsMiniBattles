@@ -1,14 +1,14 @@
 # Squad Builder Tickets
 
-- [ ] **FEAT** - Skill specializations
-  - Book rules and cost to be defined. See `HOUSE_RULES.md` for half-cost specializations and the Repeating Blaster requirement.
 - [ ] **FEAT** - Write-in skills
   - Any unit can have them. Needs `customSkills` on the unit and a `getSkill` lookup that checks it.
 - [ ] **FEAT** - Support Heroes
   - Form in `heroBuilder.js`, a card template in `index.html`, and a branch in `calculateUnitCost()`. Cost rules to be defined. Update `schema.json`.
   - Heroes get skills that squads don't, such as Dodge and the parry skills, and are the only units with Force powers. Use the same names as squads for `move`, `armor` and `attributes`, so `calculateWalkRun()` and the score helpers work as they are.
+  - Can have specializations. Use the same names as squads for `attributes`, `skillRaises` and `specializations`, so the score and specialization cost functions work as they are. Move that part of the squad form into a shared file first.
 - [ ] **FEAT** - Support Droids
   - Form in `droidBuilder.js`, a card template in `index.html`, and a branch in `calculateUnitCost()`. Stats and cost rules to be defined. Droids don't use the Walk Rate and Run Rate calculation. Update `schema.json`.
+  - Can have specializations. Use the same names as squads for `attributes`, `skillRaises` and `specializations`, so the score and specialization cost functions work as they are. Move that part of the squad form into a shared file first.
 - [ ] **FEAT** - Support Creatures
   - Form in `creatureBuilder.js`, a card template in `index.html`, and a branch in `calculateUnitCost()`. Stats and cost rules to be defined. Creatures don't use the Walk Rate and Run Rate calculation. Update `schema.json`.
 - [ ] **FEAT** - Support Vehicles
@@ -58,3 +58,6 @@
 - [x] **FEAT** - Calculate Walk Rate and Run Rate
   - Walk is half of Move (rounded down, see `HOUSE_RULES.md`) plus DEX. Run is Move plus DEX. Both use DEX after the armor penalty. Shown on the card and the form, never stored.
   - Heroes will use the same rule, but not vehicles, droids or creatures. `calculateWalkRun()` in `unitManagement.js` works for heroes as it is, as long as their stats also use `move`, `armor` and `attributes.DEX`.
+- [x] **FEAT** - Skill specializations
+  - Book rule: each one is a separate skill built on the base attribute, at 1 SGP per point. Squads and specialists can each have their own, with any name. `HOUSE_RULES.md` has the optional rules, which aren't built. Half cost would go in `calculateSpecializationCost()`, and in the specialists' raises in `calculateSquadCost()`.
+  - Stored in `stats.specializations` under keys such as `blaster:Repeating Blaster`. A specialist's `skill` can be one of these keys. `getSkillFromSpecialization()` looks up either kind of key. `SAVE_VERSION` is now 3, with nothing to convert.

@@ -8,6 +8,8 @@ Homebrew rules that differ from or add to the book. Each one says if it is built
 
 1 SGP buys two specialization points.
 
+By the book, 1 SGP buys one point, and a specialization is a separate skill built on the base attribute. That is what the app does now. It makes a specialization cost as much as raising the whole skill, for a narrower use.
+
 - The two points don't have to go to the same skill. For example, 1 SGP could buy +1 *Blaster: Repeating Blaster* and +1 *Beast Riding: Tauntaun*.
 - A specialization builds on the base attribute, not the parent skill. With DEX 2, Blaster +2 and *Blaster: Repeating Blaster* +3, Blaster is 4 and Repeating Blaster is 5.
 - **Open:** is an odd point left over simply lost (3 points cost 2 SGP)?
@@ -18,6 +20,8 @@ Homebrew rules that differ from or add to the book. Each one says if it is built
 *Not built yet.*
 
 Any weapon with "Repeating Blaster" in its name uses the *Blaster: Repeating Blaster* specialization.
+
+This deliberately changes the book, which says the Blaster skill is fine for Repeating Blasters. By the book, that leaves no reason to take the specialization.
 
 - Without it, the trooper rolls the base attribute (DEX) as if unskilled, even if they have Blaster.
 - Currently covers Standard, Tripod-Mounted, Medium and Heavy.

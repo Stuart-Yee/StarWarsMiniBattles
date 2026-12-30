@@ -33,6 +33,12 @@ const SKILLS = {
     firstAid: { name: "First Aid", attr: "TEC", units: ["squad", "hero"], defaultFor: ["squad", "hero"] },
 };
 
+// Offered while typing a specialization's name. Users can still enter anything.
+const SPECIALIZATION_SUGGESTIONS = {
+    beastRiding: ["Tauntaun"],
+    blaster: ["Repeating Blaster"]
+};
+
 // Returns [key, skill] pairs for one attribute and unit type (default skills only, unless told otherwise)
 function getSkillsForAttr(attr, unit="squad", defaultSkillsOnly=true) {
     return Object.entries(SKILLS).filter(([id, skill]) => {
