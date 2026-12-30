@@ -21,7 +21,7 @@ By the book, 1 SGP buys one point, and a specialization is a separate skill buil
 
 Any weapon with "Repeating Blaster" in its name uses the *Blaster: Repeating Blaster* specialization.
 
-This deliberately changes the book, which says the Blaster skill is fine for Repeating Blasters. Without this rule, the specialization has no benefit.
+This deliberately changes the book, which says the Blaster skill is fine for Repeating Blasters. By the book, that leaves no reason to take the specialization.
 
 - Without it, the trooper rolls the base attribute (DEX) as if unskilled, even if they have Blaster.
 - Currently covers Standard, Tripod-Mounted, Medium and Heavy.
