@@ -171,6 +171,10 @@
     white-space: pre-wrap; /* keeps the double spaces between scores */
 }
 
+.statLabel {
+    font-weight: bold;
+}
+
 .editUnit,
 .duplicateUnit {
     margin-top: 0.5rem;
