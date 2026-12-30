@@ -1,13 +1,5 @@
 # Squad Builder Tickets
 
-- [x] **FEAT** - Save to localStorage
-  - In `stateManagement.js`. Call `saveState()` after each state change. Includes Start Over, which clears everything after a confirm.
-- [x] **FEAT** - Export/import state
-  - `exportState()` and `parseImport()` are in `stateManagement.js`; the buttons and file handling are in `main.js`. Files include the app name and `SAVE_VERSION`. If the saved format changes, raise the version and convert older files in `parseImport()`, which currently accepts only the current version.
-- [x] **FEAT** - Delete a squad
-  - `deleteUnit()` in `unitManagement.js` works for any unit type. Closes the form if the deleted squad is open in it.
-- [x] **BUGFIX** - Spacetrooper armor cost fix
-  - Changed from 10 to 50 SGP in `armor.js`.
 - [ ] **BUGFIX** - Support multiples of the same item
   - Regular troops and specialists can both carry more than one of an item, such as 2 grenades. Show them as "2 x Grenade" on the card and in the form, and count every one in the unit cost.
   - Today the form ignores a weapon that is already on the list, and a specialist holds only one item.
@@ -18,14 +10,22 @@
   - Book rules and cost to be defined. See `HOUSE_RULES.md` for half-cost specializations and the Repeating Blaster requirement.
 - [ ] **FEAT** - Duplicate a squad
   - The copy needs its own ID and its own copy of the stats.
-- [x] **FEAT** - Display SGP total for each force
-  - Costs are calculated on each render, never stored. New unit types need a branch in `calculateUnitCost()`.
 - [ ] **FEAT** - Display weapon/equipment details on card
   - Damage should include STR or Control where it applies.
 - [ ] **FEAT** - Calculate Walk Rate and Run Rate
   - Formulas to be defined. Example from `SquadSheetExample.png`: Move 10 gives Walk 8, Run 13. Calculate them from the squad's stats rather than storing them.
 - [ ] **FEAT** - Show Starting Morale
   - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
+- [x] **FEAT** - Save to localStorage
+  - In `stateManagement.js`. Call `saveState()` after each state change. Includes Start Over, which clears everything after a confirm.
+- [x] **FEAT** - Export/import state
+  - `exportState()` and `parseImport()` are in `stateManagement.js`; the buttons and file handling are in `main.js`. Files include the app name and `SAVE_VERSION`. If the saved format changes, raise the version and convert older files in `parseImport()`, which currently accepts only the current version.
+- [x] **FEAT** - Delete a squad
+  - `deleteUnit()` in `unitManagement.js` works for any unit type. Closes the form if the deleted squad is open in it.
+- [x] **BUGFIX** - Spacetrooper armor cost fix
+  - Changed from 10 to 50 SGP in `armor.js`.
+- [x] **FEAT** - Display SGP total for each force
+  - Costs are calculated on each render, never stored. New unit types need a branch in `calculateUnitCost()`.
 - [x] **CHORE** - Update to text keys for weapons and armor
   - Squads now store keys such as `blasterRifle`. Never rename a key once games are saved.
 - [x] **CHORE** - Move unit name out of the squad stats
