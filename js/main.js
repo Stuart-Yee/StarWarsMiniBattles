@@ -101,10 +101,10 @@ function createSquadElement(stats) {
     setText(".troopQuality", TROOP_QUALITIES[stats.troopQuality].name);
     setText(".troopType", stats.troopType);
     setText(".move", stats.move);
-    setText(".walkRate", walk);
-    setText(".runRate", run);
     setText(".attributeScores", ATTRIBUTES.map(attr => `${attr} ${formatAttributeScore(stats, attr)}`).join("  "));
     setText(".raisedSkills", raisedSkills.join(", ") || "none raised");
+    setText(".walkRate", walk);
+    setText(".runRate", run);
     setText(".weapons", formatEquipment(stats.weaponsEquipment) || "none");
     setText(".armor", stats.armor ? `${ARMOR[stats.armor].name} (${describeArmorEffect(stats.armor)})` : "none");
     setText(".commanderScore", formatSkillScore(stats, "command", stats.commander.commandRaise));
