@@ -10,8 +10,7 @@ const numberInSquadInput = document.getElementById("numberInSquad");
 const moveInput = document.getElementById("move");
 const attributesContainer = document.getElementById("attributes");
 const optionalSkillSelect = document.getElementById("optionalSkill");
-const weaponSelect = document.getElementById("weaponSelect");
-const selectedWeaponsList = document.getElementById("selected-weapons");
+const squadEquipmentPicker = document.getElementById("squad-equipment");
 const armorSelect = document.getElementById("armorSelect");
 const commandRaiseInput = document.getElementById("commandRaise");
 const specialistsContainer = document.getElementById("specialists");
@@ -21,7 +20,6 @@ const addSpecialistButton = document.getElementById("add-specialist");
 let squadFormForce = null; // where a new squad will be added
 let squadBeingEdited = null; // null when adding a new squad
 let savedFormValues = null; // the form as it was opened, to spot unsaved changes
-let selectedWeaponIds = [];
 
 function cloneTemplate(templateId) {
     return document.getElementById(templateId).content.firstElementChild.cloneNode(true);
@@ -82,7 +80,7 @@ function buildSquadForm() {
     });
     attributesContainer.append(...ATTRIBUTES.map(createAttributeElement));
     addGroupedOptions(optionalSkillSelect, getSquadSkillGroups(skill => !skill.defaultFor.includes("squad")));
-    addGroupedOptions(weaponSelect, getWeaponGroups());
+    addGroupedOptions(squadEquipmentPicker.querySelector(".equipmentSelect"), getWeaponGroups());
     Object.entries(ARMOR).forEach(([armorId, armor]) => {
         armorSelect.add(new Option(`${armor.name} (${armor.cost})`, armorId));
     });
@@ -123,6 +121,13 @@ function readNumber(input) {
     return input.valueAsNumber || 0;
 }
 
+// Repeats the key for each copy, e.g. ["grenade", "grenade"]
+// container: the squad's equipment picker, or a specialist
+function readEquipment(container) {
+    return [...container.querySelectorAll(".equipmentList li")].flatMap(item =>
+        Array(Number(item.dataset.count)).fill(item.dataset.weaponId));
+}
+
 function readSquadForm() {
     const attributes = {};
     attributesContainer.querySelectorAll(".attributeScore").forEach(input => {
@@ -139,7 +144,7 @@ function readSquadForm() {
     const specialists = [...specialistsContainer.children].map(element => ({
         "skill": element.querySelector(".specialistSkill").value,
         "raise": readNumber(element.querySelector(".specialistRaise")),
-        "equipment": element.querySelector(".specialistEquipment").value || null
+        "equipment": readEquipment(element)
     }));
 
     return {
@@ -150,7 +155,7 @@ function readSquadForm() {
         "move": readNumber(moveInput),
         "attributes": attributes,
         "skillRaises": skillRaises,
-        "weaponsEquipment": [...selectedWeaponIds],
+        "weaponsEquipment": readEquipment(squadEquipmentPicker),
         "armor": armorSelect.value || null,
         "commander": { "commandRaise": readNumber(commandRaiseInput) },
         "specialists": specialists
@@ -191,23 +196,27 @@ function updateSquadForm() {
     document.getElementById("squad-cost").textContent = calculateSquadCost(stats);
 }
 
-function renderSelectedWeapons() {
-    selectedWeaponsList.replaceChildren(...selectedWeaponIds.map(weaponId => {
+// Shows one row per item, with a count when there is more than one
+function renderEquipment(container, weaponIds) {
+    const rows = [...new Set(weaponIds)].map(weaponId => {
         const weapon = WEAPONS[weaponId];
-        const item = cloneTemplate("selectedWeaponTemplate");
-        item.querySelector(".weaponName").textContent = `${weapon.name} (${weapon.cost})`;
-        const removeButton = item.querySelector(".removeWeapon");
-        removeButton.dataset.weaponId = weaponId;
-        removeButton.setAttribute("aria-label", `Remove ${weapon.name}`);
-        return item;
-    }));
-    updateSquadForm();
+        const count = weaponIds.filter(id => id === weaponId).length;
+        const row = cloneTemplate("equipmentItemTemplate");
+        row.dataset.weaponId = weaponId;
+        row.dataset.count = count;
+        row.querySelector(".equipmentName").textContent = count > 1
+            ? `${count} x ${weapon.name} (${weapon.cost} each)`
+            : `${weapon.name} (${weapon.cost})`;
+        row.querySelector(".removeEquipment").setAttribute("aria-label", `Remove one ${weapon.name}`);
+        return row;
+    });
+    container.querySelector(".equipmentList").replaceChildren(...rows);
 }
 
 function addSpecialist() {
     const element = cloneTemplate("specialistTemplate");
     addGroupedOptions(element.querySelector(".specialistSkill"), getSquadSkillGroups());
-    addGroupedOptions(element.querySelector(".specialistEquipment"), getWeaponGroups());
+    addGroupedOptions(element.querySelector(".equipmentSelect"), getWeaponGroups());
     specialistsContainer.append(element);
     updateSquadForm();
     return element;
@@ -273,23 +282,23 @@ function fillSquadForm(squad) {
         const element = addSpecialist();
         element.querySelector(".specialistSkill").value = specialist.skill;
         element.querySelector(".specialistRaise").value = specialist.raise;
-        element.querySelector(".specialistEquipment").value = specialist.equipment ?? "";
+        renderEquipment(element, specialist.equipment);
     });
 
-    selectedWeaponIds = [...stats.weaponsEquipment];
-    renderSelectedWeapons();
+    renderEquipment(squadEquipmentPicker, stats.weaponsEquipment);
+    updateSquadForm();
     savedFormValues = JSON.stringify(readSquadForm());
 }
 
 function resetSquadForm() {
     squadForm.reset();
     squadBeingEdited = null;
-    selectedWeaponIds = [];
     specialistsContainer.replaceChildren();
     attributesContainer.querySelectorAll(".skillRow").forEach(row => {
         row.hidden = !SKILLS[row.dataset.skillId].defaultFor.includes("squad");
     });
-    renderSelectedWeapons();
+    renderEquipment(squadEquipmentPicker, []);
+    updateSquadForm();
     savedFormValues = JSON.stringify(readSquadForm());
 }
 
@@ -336,18 +345,23 @@ document.getElementById("add-optional-skill").addEventListener("click", () => {
     row.querySelector(".skillRaise").focus();
 });
 
-document.getElementById("add-weapon").addEventListener("click", () => {
-    const weaponId = weaponSelect.value;
-    if (selectedWeaponIds.includes(weaponId)) return;
-    selectedWeaponIds.push(weaponId);
-    renderSelectedWeapons();
-});
-
-selectedWeaponsList.addEventListener("click", event => {
-    const button = event.target.closest(".removeWeapon");
+// Every equipment picker on the form, the squad's and the specialists', is handled here
+squadForm.addEventListener("click", event => {
+    const button = event.target.closest(".addEquipment, .removeEquipment");
     if (!button) return;
-    selectedWeaponIds = selectedWeaponIds.filter(id => id !== button.dataset.weaponId);
-    renderSelectedWeapons();
+    const picker = button.closest(".equipmentPicker");
+    const weaponIds = readEquipment(picker);
+    if (button.matches(".addEquipment")) {
+        weaponIds.push(picker.querySelector(".equipmentSelect").value);
+        renderEquipment(picker, weaponIds);
+    } else {
+        const { weaponId } = button.closest("li").dataset;
+        weaponIds.splice(weaponIds.indexOf(weaponId), 1); // takes away one copy
+        renderEquipment(picker, weaponIds);
+        // Redrawing replaced the button, so put the keyboard focus back
+        picker.querySelector(`[data-weapon-id="${weaponId}"] .removeEquipment`)?.focus();
+    }
+    updateSquadForm();
 });
 
 addSpecialistButton.addEventListener("click", addSpecialist);

@@ -6,6 +6,7 @@
         "$enum": "one of the listed values",
         "$skillKey": "a key from SKILLS in attributesAndSkills.js, such as blaster",
         "$weaponKey": "a key from WEAPONS in weapons.js, such as blasterRifle",
+        "[$weaponKey]": "a list of keys; a key is repeated for each copy, such as [grenade, grenade]",
         "$armorKey": "a key from ARMOR in armor.js, such as stormtrooper",
         "|null": "may also be null"
     },
@@ -45,7 +46,7 @@
                                     {
                                         "skill": "$skillKey",
                                         "raise": "$int",
-                                        "equipment": "$weaponKey|null"
+                                        "equipment": ["$weaponKey"]
                                     }
                                 ]
                             }

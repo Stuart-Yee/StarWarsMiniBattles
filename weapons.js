@@ -12,7 +12,8 @@ const WEAPONS = {
         "cost": 4,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     sportingBlaster: {
         "name": "Sporting Blaster",
@@ -26,7 +27,8 @@ const WEAPONS = {
         "cost": 6,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     blasterPistol: {
         "name": "Blaster Pistol",
@@ -40,7 +42,8 @@ const WEAPONS = {
         "cost": 7,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     heavyBlasterPistol: {
         "name": "Heavy Blaster Pistol",
@@ -54,7 +57,8 @@ const WEAPONS = {
         "cost": 8,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     huntingBlaster: {
         "name": "Hunting Blaster",
@@ -68,7 +72,8 @@ const WEAPONS = {
         "cost": 14,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     blasterRifle: {
         "name": "Blaster Rifle",
@@ -82,7 +87,8 @@ const WEAPONS = {
         "cost": 15,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     blasterCarbine: {
         "name": "Blaster Carbine",
@@ -96,7 +102,8 @@ const WEAPONS = {
         "cost": 11,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     repeatingBlaster: {
         "name": "Repeating Blaster (Standard)",
@@ -110,7 +117,8 @@ const WEAPONS = {
         "cost": 18,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     repeatingBlasterTripod: {
         "name": "Repeating Blaster (Tripod-Mounted)",
@@ -124,7 +132,8 @@ const WEAPONS = {
         "cost": 23,
         "followingFire": true,
         "assembled": true,
-        "crew": true
+        "crew": true,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     mediumRepeatingBlaster: {
         "name": "Medium Repeating Blaster",
@@ -138,7 +147,8 @@ const WEAPONS = {
         "cost": 27,
         "followingFire": true,
         "assembled": true,
-        "crew": true
+        "crew": true,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     heavyRepeatingBlaster: {
         "name": "Heavy Repeating Blaster",
@@ -152,7 +162,8 @@ const WEAPONS = {
         "cost": 33,
         "followingFire": true,
         "assembled": true,
-        "crew": true
+        "crew": true,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     crossbow: {
         "name": "Crossbow",
@@ -166,7 +177,8 @@ const WEAPONS = {
         "cost": 5,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     longbow: {
         "name": "Longbow",
@@ -180,7 +192,8 @@ const WEAPONS = {
         "cost": 5,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     blackPowderPistol: {
         "name": "Black Powder Pistol",
@@ -194,7 +207,8 @@ const WEAPONS = {
         "cost": 3,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     musket: {
         "name": "Musket",
@@ -208,7 +222,8 @@ const WEAPONS = {
         "cost": 6,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     rifle: {
         "name": "Rifle",
@@ -222,7 +237,8 @@ const WEAPONS = {
         "cost": 13,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     submachinegun: {
         "name": "Submachinegun",
@@ -236,7 +252,8 @@ const WEAPONS = {
         "cost": 9,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     bowcaster: {
         "name": "Bowcaster",
@@ -250,7 +267,8 @@ const WEAPONS = {
         "cost": 7,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     grenade: {
         "name": "Grenade",
@@ -264,7 +282,8 @@ const WEAPONS = {
         "cost": 5,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     thermalDetonator: {
         "name": "Thermal Detonator",
@@ -278,7 +297,8 @@ const WEAPONS = {
         "cost": 10,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     hands: {
         "name": "Hands",
@@ -292,7 +312,8 @@ const WEAPONS = {
         "cost": 0,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     club: {
         "name": "Club",
@@ -306,7 +327,8 @@ const WEAPONS = {
         "cost": 2,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     gaderffii: {
         "name": "Gaderffii",
@@ -320,7 +342,8 @@ const WEAPONS = {
         "cost": 2,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     spear: {
         "name": "Spear",
@@ -334,7 +357,8 @@ const WEAPONS = {
         "cost": 2,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     vibroaxe: {
         "name": "Vibroaxe",
@@ -348,7 +372,8 @@ const WEAPONS = {
         "cost": 4,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     vibroblade: {
         "name": "Vibroblade",
@@ -362,7 +387,8 @@ const WEAPONS = {
         "cost": 3,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     },
     lightsaber: {
         "name": "Lightsaber",
@@ -376,6 +402,7 @@ const WEAPONS = {
         "cost": 25,
         "followingFire": false,
         "assembled": false,
-        "crew": false
+        "crew": false,
+        "source": "Star Wars Miniatures Battles (1993)"
     }
 };
