@@ -277,7 +277,7 @@
 
 .formFields label,
 .pickerRow label,
-.specialistElement > label:not(.raiseRow) {
+.specialistSkillRow label {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -313,6 +313,43 @@
     align-items: center;
     gap: 0.35rem;
     margin-top: 0.25rem;
+}
+
+/* remove button, then a raiseRow */
+.specializationRow {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+}
+
+.specializationRow .raiseRow {
+    margin-top: 0;
+}
+
+/* These names are long, so they get a line above the plus sign, raise and score */
+.specializationRow .skillName {
+    grid-column: 1 / -1;
+}
+
+.specializationRow .skillName + span {
+    grid-column: 2;
+}
+
+#add-squad-form .removeSpecialization {
+    padding: 0 0.35rem;
+    border: 1px solid #9d2b1f;
+    border-radius: 4px;
+    background: white;
+    color: #9d2b1f;
+    cursor: pointer;
+}
+
+#add-squad-form .removeSpecialization:hover,
+#add-squad-form .removeSpecialization:focus-visible {
+    background: #9d2b1f;
+    color: white;
 }
 
 .score {
@@ -359,6 +396,12 @@
     margin-bottom: 0.75rem;
     padding-bottom: 0.75rem;
     border-bottom: 1px solid #ccc;
+}
+
+.specialistSkillRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .specialistElement .equipmentPicker {

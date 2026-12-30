@@ -5,6 +5,7 @@
         "$int": "a whole number",
         "$enum": "one of the listed values",
         "$skillKey": "a key from SKILLS in attributesAndSkills.js, such as blaster",
+        "$specializationKey": "the parent skill's key, a colon and the name, such as blaster:Repeating Blaster",
         "$weaponKey": "a key from WEAPONS in weapons.js, such as blasterRifle",
         "[$weaponKey]": "a list of keys; a key is repeated for each copy, such as [grenade, grenade]",
         "$armorKey": "a key from ARMOR in armor.js, such as stormtrooper",
@@ -39,12 +40,15 @@
                                     "TEC": "$int"
                                 },
                                 "skillRaises": { "$skillKey": "$int" },
+                                "specializations": {
+                                    "$specializationKey": { "skill": "$skillKey", "name": "$str", "raise": "$int" }
+                                },
                                 "weaponsEquipment": ["$weaponKey"],
                                 "armor": "$armorKey|null",
                                 "commander": { "commandRaise": "$int" },
                                 "specialists": [
                                     {
-                                        "skill": "$skillKey",
+                                        "skill": "$skillKey|$specializationKey",
                                         "raise": "$int",
                                         "equipment": ["$weaponKey"]
                                     }
