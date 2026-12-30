@@ -19,6 +19,13 @@
   - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
 - [ ] **FEAT** - Add custom weapons/equipment or armor
   - Let users make their own items, with a name, cost and stats. Save them in `state` so they are included in exported files. Code that reads `WEAPONS` or `ARMOR` directly needs a lookup that also checks the custom items, like the one planned for write-in skills.
+- [ ] **FEAT** - Load squad templates
+  - Start from a standard squad in the rulebooks, such as stormtroopers, instead of entering it each time. Keep the templates in a new file in `js/referenceTables/`, with the book's title in `source`.
+  - A loaded squad is a separate copy with its own ID, and can be edited like any other.
+- [ ] **FEAT** - Create squads from troop types
+  - The books' Troop Types set the minimum and maximum attributes and skills, and which weapons and equipment are available. Use them to fill in defaults and guide customization.
+  - Guidance only: the app doesn't enforce the rules, so going outside a troop type's limits can show a note but never blocks saving.
+  - `troopType` is free text today. Squads would also need to store which Troop Type they were made from, if any.
 - [ ] **CHORE** - Add all skills from the RPG book
   - Add them to `SKILLS` in `attributesAndSkills.js`. Set `units` to who can take each skill, and `defaultFor` to who sees it without picking it from the dropdown. Never rename an existing key.
 - [ ] **CHORE** - Add weapons and armor from other source books
