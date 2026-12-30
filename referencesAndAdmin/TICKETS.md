@@ -1,9 +1,18 @@
 # Squad Builder Tickets
 
-- [ ] **FEAT** - Write-in skills
-  - Any unit can have them. Needs `customSkills` on the unit and a `getSkill` lookup that checks it.
 - [ ] **FEAT** - Skill specializations
   - Book rules and cost to be defined. See `HOUSE_RULES.md` for half-cost specializations and the Repeating Blaster requirement.
+- [ ] **FEAT** - Write-in skills
+  - Any unit can have them. Needs `customSkills` on the unit and a `getSkill` lookup that checks it.
+- [ ] **FEAT** - Support Heroes
+  - Form in `heroBuilder.js`, a card template in `index.html`, and a branch in `calculateUnitCost()`. Cost rules to be defined. Update `schema.json`.
+  - Heroes get skills that squads don't, such as Dodge and the parry skills, and are the only units with Force powers. Use the same names as squads for `move`, `armor` and `attributes`, so `calculateWalkRun()` and the score helpers work as they are.
+- [ ] **FEAT** - Support Droids
+  - Form in `droidBuilder.js`, a card template in `index.html`, and a branch in `calculateUnitCost()`. Stats and cost rules to be defined. Droids don't use the Walk Rate and Run Rate calculation. Update `schema.json`.
+- [ ] **FEAT** - Support Creatures
+  - Form in `creatureBuilder.js`, a card template in `index.html`, and a branch in `calculateUnitCost()`. Stats and cost rules to be defined. Creatures don't use the Walk Rate and Run Rate calculation. Update `schema.json`.
+- [ ] **FEAT** - Support Vehicles
+  - Form in `vehicleBuilder.js`, a card template in `index.html`, and a branch in `calculateUnitCost()`. Stats and cost rules to be defined, including how a vehicle relates to its crew. Vehicles don't use the Walk Rate and Run Rate calculation. Update `schema.json`.
 - [ ] **FEAT** - Display weapon/equipment details on card
   - Damage should include STR or Control where it applies.
 - [ ] **FEAT** - Show Starting Morale
