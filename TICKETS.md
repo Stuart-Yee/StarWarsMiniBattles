@@ -12,6 +12,14 @@
   - Formulas to be defined. Example from `SquadSheetExample.png`: Move 10 gives Walk 8, Run 13. Calculate them from the squad's stats rather than storing them.
 - [ ] **FEAT** - Show Starting Morale
   - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
+- [ ] **FEAT** - Add custom weapons/equipment or armor
+  - Let users make their own items, with a name, cost and stats. Save them in `state` so they are included in exported files. Code that reads `WEAPONS` or `ARMOR` directly needs a lookup that also checks the custom items, like the one planned for write-in skills.
+- [ ] **CHORE** - Reorganize JS files
+  - Layout to be decided. The script tags in `index.html` load in order, so update their paths and keep that order.
+- [ ] **CHORE** - Add all skills from the RPG book
+  - Add them to `SKILLS` in `attributesAndSkills.js`. Set `units` to who can take each skill, and `defaultFor` to who sees it without picking it from the dropdown. Never rename an existing key.
+- [ ] **CHORE** - Add weapons and armor from other source books
+  - Add them to `weapons.js` and `armor.js`, with the book's title in `source`. Never rename an existing key.
 - [x] **FEAT** - Save to localStorage
   - In `stateManagement.js`. Call `saveState()` after each state change. Includes Start Over, which clears everything after a confirm.
 - [x] **FEAT** - Export/import state
