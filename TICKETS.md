@@ -1,9 +1,5 @@
 # Squad Builder Tickets
 
-- [ ] **BUGFIX** - Support multiples of the same item
-  - Regular troops and specialists can both carry more than one of an item, such as 2 grenades. Show them as "2 x Grenade" on the card and in the form, and count every one in the unit cost.
-  - Today the form ignores a weapon that is already on the list, and a specialist holds only one item.
-  - Suggested storage: repeat the key, such as `["grenade", "grenade"]`. `weaponsEquipment` can already hold that and its cost adds up. A specialist's `equipment` would change from one key to a list, so older saves and exported files need converting. Update `schema.json` too.
 - [ ] **FEAT** - Write-in skills
   - Any unit can have them. Needs `customSkills` on the unit and a `getSkill` lookup that checks it.
 - [ ] **FEAT** - Skill specializations
@@ -16,10 +12,18 @@
   - Formulas to be defined. Example from `SquadSheetExample.png`: Move 10 gives Walk 8, Run 13. Calculate them from the squad's stats rather than storing them.
 - [ ] **FEAT** - Show Starting Morale
   - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
+- [ ] **FEAT** - Add custom weapons/equipment or armor
+  - Let users make their own items, with a name, cost and stats. Save them in `state` so they are included in exported files. Code that reads `WEAPONS` or `ARMOR` directly needs a lookup that also checks the custom items, like the one planned for write-in skills.
+- [ ] **CHORE** - Reorganize JS files
+  - Layout to be decided. The script tags in `index.html` load in order, so update their paths and keep that order.
+- [ ] **CHORE** - Add all skills from the RPG book
+  - Add them to `SKILLS` in `attributesAndSkills.js`. Set `units` to who can take each skill, and `defaultFor` to who sees it without picking it from the dropdown. Never rename an existing key.
+- [ ] **CHORE** - Add weapons and armor from other source books
+  - Add them to `weapons.js` and `armor.js`, with the book's title in `source`. Never rename an existing key.
 - [x] **FEAT** - Save to localStorage
   - In `stateManagement.js`. Call `saveState()` after each state change. Includes Start Over, which clears everything after a confirm.
 - [x] **FEAT** - Export/import state
-  - `exportState()` and `parseImport()` are in `stateManagement.js`; the buttons and file handling are in `main.js`. Files include the app name and `SAVE_VERSION`. If the saved format changes, raise the version and convert older files in `parseImport()`, which currently accepts only the current version.
+  - `exportState()` and `parseImport()` are in `stateManagement.js`; the buttons and file handling are in `main.js`. Files include the app name and `SAVE_VERSION`. If the saved format changes, raise the version and convert older data in both `loadState()` and `parseImport()`. Files from newer versions are rejected.
 - [x] **FEAT** - Delete a squad
   - `deleteUnit()` in `unitManagement.js` works for any unit type. Closes the form if the deleted squad is open in it.
 - [x] **BUGFIX** - Spacetrooper armor cost fix
@@ -34,3 +38,6 @@
   - Matches what the app saves. Ideas for later, such as battle status, are under `_planned`. Update it whenever a unit stores something new.
 - [x] **CHORE** - Delete `weapons.json`
   - Was an unused copy of `weapons.js`.
+- [x] **BUGFIX** - Support multiples of the same item
+  - Regular troops and specialists can both carry more than one of an item, shown as "2 x Grenade". Each copy repeats the key, such as `["grenade", "grenade"]`, and every copy counts toward the cost.
+  - A specialist's `equipment` is now a list, which raised `SAVE_VERSION` to 2. `updateSpecialistEquipment()` in `stateManagement.js` converts older saves and exported files.
