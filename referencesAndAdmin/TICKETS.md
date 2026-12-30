@@ -14,8 +14,6 @@
   - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
 - [ ] **FEAT** - Add custom weapons/equipment or armor
   - Let users make their own items, with a name, cost and stats. Save them in `state` so they are included in exported files. Code that reads `WEAPONS` or `ARMOR` directly needs a lookup that also checks the custom items, like the one planned for write-in skills.
-- [ ] **CHORE** - Reorganize JS files
-  - Layout to be decided. The script tags in `index.html` load in order, so update their paths and keep that order.
 - [ ] **CHORE** - Add all skills from the RPG book
   - Add them to `SKILLS` in `attributesAndSkills.js`. Set `units` to who can take each skill, and `defaultFor` to who sees it without picking it from the dropdown. Never rename an existing key.
 - [ ] **CHORE** - Add weapons and armor from other source books
@@ -41,3 +39,5 @@
 - [x] **BUGFIX** - Support multiples of the same item
   - Regular troops and specialists can both carry more than one of an item, shown as "2 x Grenade". Each copy repeats the key, such as `["grenade", "grenade"]`, and every copy counts toward the cost.
   - A specialist's `equipment` is now a list, which raised `SAVE_VERSION` to 2. `updateSpecialistEquipment()` in `stateManagement.js` converts older saves and exported files.
+- [x] **CHORE** - Reorganize JS files
+  - Game data is in `js/referenceTables/`, unit code in `js/unitManagement/`, and `main.js` and `stateManagement.js` in `js/`. Icons are in `icons/`, and the tickets, house rules and schema in `referencesAndAdmin/`. The script tags in `index.html` load in order, so a new file needs its tag in the right place.

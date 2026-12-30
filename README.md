@@ -3,7 +3,7 @@
 A browser app for running West End Games' *Star Wars Miniatures Battles*. It's built with plain HTML, CSS and JavaScript: no frameworks, no build step and nothing to install.
 
 ## Status
-Currently in development (See [TICKETS.md](TICKETS.md))
+Currently in development (See [TICKETS.md](referencesAndAdmin/TICKETS.md))
 
 ## Running it
 
