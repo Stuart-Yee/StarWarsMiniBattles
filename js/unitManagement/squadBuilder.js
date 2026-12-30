@@ -186,6 +186,9 @@ function updateSquadForm() {
             formatSkillScore(stats, specialist.skill, specialist.raise);
     });
 
+    const { walk, run } = calculateWalkRun(stats);
+    document.getElementById("walk-rate").textContent = walk;
+    document.getElementById("run-rate").textContent = run;
     document.getElementById("armor-effect").textContent = describeArmorEffect(stats.armor);
 
     // Squad size includes the commander and specialists

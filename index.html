@@ -15,8 +15,8 @@
     <script src="js/referenceTables/attributesAndSkills.js" defer></script>
     <script src="js/unitManagement/unitCostCalculator.js" defer></script>
     <script src="js/stateManagement.js" defer></script>
-    <script src="js/unitManagement/squadBuilder.js" defer></script>
     <script src="js/unitManagement/unitManagement.js" defer></script>
+    <script src="js/unitManagement/squadBuilder.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -66,6 +66,7 @@
                             <button type="button" id="add-optional-skill">Add Skill</button>
                         </div>
                     </fieldset>
+                    <p id="movement-rates"><span class="statLabel">Walk Rate:</span> <span id="walk-rate"></span>", <span class="statLabel">Run Rate:</span> <span id="run-rate"></span>"</p>
                     <fieldset id="squad-equipment" class="equipmentPicker">
                         <legend>Weapons (every trooper)</legend>
                         <ul class="equipmentList"></ul>
@@ -136,13 +137,14 @@
     <template id="squadTemplate">
         <div class="squadElement">
             <p class="largeUnitAttr"><span class="numberInSquad"></span> <span class="troopQuality"></span> <span
-                    class="troopType"></span>, Move <span class="move"></span></p>
+                    class="troopType"></span></p>
             <p class="attributeScores"></p>
-            <p>Skills: <span class="raisedSkills"></span></p>
-            <p>Weapons: <span class="weapons"></span></p>
+            <p>Skills: <span class="raisedSkills"></span>; Move <span class="move"></span></p>
+            <p><span class="statLabel">Walk Rate:</span> <span class="walkRate"></span>", <span class="statLabel">Run Rate:</span> <span class="runRate"></span>"</p>
+            <p><span class="statLabel">Weapons:</span> <span class="weapons"></span></p>
             <p>Armor: <span class="armor"></span></p>
-            <p>Commander: Command <span class="commanderScore"></span></p>
-            <p>Specialists: <span class="specialistSummary"></span></p>
+            <p><span class="statLabel">Commander:</span> Command <span class="commanderScore"></span></p>
+            <p><span class="statLabel">Specialists:</span> <span class="specialistSummary"></span></p>
         </div>
     </template>
     <!-- Pieces of the squad form -->
@@ -150,7 +152,7 @@
         <div class="attributeElement">
             <label class="attributeRow">
                 <span class="attributeName"></span>
-                <input type="number" class="attributeScore" min="2" value="2" required>
+                <input type="number" class="attributeScore" min="1" value="2" required>
                 <span class="armoredScore score"></span>
             </label>
             <div class="skillRows"></div>

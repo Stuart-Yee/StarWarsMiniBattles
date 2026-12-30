@@ -6,8 +6,6 @@
   - Book rules and cost to be defined. See `HOUSE_RULES.md` for half-cost specializations and the Repeating Blaster requirement.
 - [ ] **FEAT** - Display weapon/equipment details on card
   - Damage should include STR or Control where it applies.
-- [ ] **FEAT** - Calculate Walk Rate and Run Rate
-  - Formulas to be defined. Example from `SquadSheetExample.png`: Move 10 gives Walk 8, Run 13. Calculate them from the squad's stats rather than storing them.
 - [ ] **FEAT** - Show Starting Morale
   - Depends on troop quality (Average, Veteran, Elite). From `SquadSheetExample.png`: Average 5, Veteran 6, Elite 7.
 - [ ] **FEAT** - Add custom weapons/equipment or armor
@@ -41,3 +39,6 @@
   - Game data is in `js/referenceTables/`, unit code in `js/unitManagement/`, and `main.js` and `stateManagement.js` in `js/`. Icons are in `icons/`, and the tickets, house rules and schema in `referencesAndAdmin/`. The script tags in `index.html` load in order, so a new file needs its tag in the right place.
 - [x] **FEAT** - Duplicate a squad
   - `duplicateUnit()` in `unitManagement.js` works for any unit type. The copy is exact apart from its ID, goes at the bottom of the force, and opens in the edit form so it can be renamed. Canceling the form keeps the copy.
+- [x] **FEAT** - Calculate Walk Rate and Run Rate
+  - Walk is half of Move (rounded down, see `HOUSE_RULES.md`) plus DEX. Run is Move plus DEX. Both use DEX after the armor penalty. Shown on the card and the form, never stored.
+  - Heroes will use the same rule, but not vehicles, droids or creatures. `calculateWalkRun()` in `unitManagement.js` works for heroes as it is, as long as their stats also use `move`, `armor` and `attributes.DEX`.

@@ -12,3 +12,11 @@ function duplicateUnit(force, unitId) {
     saveState();
     return newUnit;
 }
+
+function calculateWalkRun(stats) {
+    const {move, attributes} = stats;
+    const dexterity = attributes.DEX + getAttributeArmorModifier(stats, "DEX");
+    const walk = Math.floor(move/2) + dexterity; // Book does not specify cases for odd numbers, so round down assumed
+    const run = move + dexterity;
+    return {walk, run};
+}

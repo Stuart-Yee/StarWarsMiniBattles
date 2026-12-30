@@ -171,6 +171,10 @@
     white-space: pre-wrap; /* keeps the double spaces between scores */
 }
 
+.statLabel {
+    font-weight: bold;
+}
+
 .editUnit,
 .duplicateUnit {
     margin-top: 0.5rem;
@@ -338,6 +342,7 @@
     margin-top: 0.25rem;
 }
 
+#movement-rates,
 #armor-effect {
     margin: 0.5rem 0 0;
     font-size: 0.9rem;
