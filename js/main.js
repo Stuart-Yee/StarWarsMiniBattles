@@ -96,10 +96,13 @@ function createSquadElement(stats) {
         const carrying = equipment.length ? ` with ${formatEquipment(equipment)}` : "";
         return `${SKILLS[skill].name} ${score}${carrying}`;
     });
+    const { walk, run } = calculateWalkRun(stats);
     setText(".numberInSquad", stats.numberInSquad);
     setText(".troopQuality", TROOP_QUALITIES[stats.troopQuality].name);
     setText(".troopType", stats.troopType);
     setText(".move", stats.move);
+    setText(".walkRate", walk);
+    setText(".runRate", run);
     setText(".attributeScores", ATTRIBUTES.map(attr => `${attr} ${formatAttributeScore(stats, attr)}`).join("  "));
     setText(".raisedSkills", raisedSkills.join(", ") || "none raised");
     setText(".weapons", formatEquipment(stats.weaponsEquipment) || "none");

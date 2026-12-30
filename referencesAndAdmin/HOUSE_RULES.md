@@ -1,8 +1,10 @@
 # House Rules
 
-Homebrew rules that differ from or add to the book. None are built into the app yet.
+Homebrew rules that differ from or add to the book. Each one says if it is built into the app.
 
 ## Half-cost specializations
+
+*Not built yet.*
 
 1 SGP buys two specialization points.
 
@@ -13,7 +15,15 @@ Homebrew rules that differ from or add to the book. None are built into the app 
 
 ## Repeating Blasters require a specialization
 
+*Not built yet.*
+
 Any weapon with "Repeating Blaster" in its name uses the *Blaster: Repeating Blaster* specialization.
 
 - Without it, the trooper rolls the base attribute (DEX) as if unskilled, even if they have Blaster.
 - Currently covers Standard, Tripod-Mounted, Medium and Heavy.
+
+## Walk Rate rounds down
+
+*Built: `calculateWalkRun()` in `unitManagement.js`.*
+
+Walk Rate is half of Move plus DEX. The book doesn't say what to do with an odd Move, so half of it rounds down, as similar rules usually do. For example, Move 15 and DEX 3 gives Walk 10 (7 + 3).

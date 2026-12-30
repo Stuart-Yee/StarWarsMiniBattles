@@ -15,8 +15,8 @@
     <script src="js/referenceTables/attributesAndSkills.js" defer></script>
     <script src="js/unitManagement/unitCostCalculator.js" defer></script>
     <script src="js/stateManagement.js" defer></script>
-    <script src="js/unitManagement/squadBuilder.js" defer></script>
     <script src="js/unitManagement/unitManagement.js" defer></script>
+    <script src="js/unitManagement/squadBuilder.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -58,6 +58,7 @@
                                 required></label>
                         <label>Move <input type="number" id="move" min="0" value="10" required></label>
                     </div>
+                    <p id="movement-rates"></p>
                     <fieldset>
                         <legend>Attributes and skills</legend>
                         <div id="attributes"></div>
@@ -136,7 +137,8 @@
     <template id="squadTemplate">
         <div class="squadElement">
             <p class="largeUnitAttr"><span class="numberInSquad"></span> <span class="troopQuality"></span> <span
-                    class="troopType"></span>, Move <span class="move"></span></p>
+                    class="troopType"></span></p>
+            <p>Move <span class="move"></span>, Walk <span class="walkRate"></span>, Run <span class="runRate"></span></p>
             <p class="attributeScores"></p>
             <p>Skills: <span class="raisedSkills"></span></p>
             <p>Weapons: <span class="weapons"></span></p>
