@@ -47,7 +47,7 @@ function calculateSquadCost(stats) {
     const commanderCost = stats.commander.commandRaise;
     const specialistCost = stats.specialists.reduce((agg, val) =>{
         const skillCost = val.raise;
-        const equipCost = val.equipment ? WEAPONS[val.equipment].cost : 0;
+        const equipCost = val.equipment.reduce((acc, item) => acc + WEAPONS[item].cost, 0);
         return agg + skillCost + equipCost;
     }, 0)
     return baseSquadCost + commanderCost + specialistCost;
@@ -70,6 +70,6 @@ const TEST_SQUAD = {
     "weaponsEquipment": ["blasterRifle", "vibroaxe"],
     "commander": { "commandRaise": 1 },
     "specialists": [
-        { "skill": "blaster", "raise": 1, "equipment": "repeatingBlaster" }
+        { "skill": "blaster", "raise": 1, "equipment": ["repeatingBlaster"]}
     ]
 }

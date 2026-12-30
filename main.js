@@ -72,6 +72,18 @@ function createUnitElement(unit, cost) {
     return unitElement;
 }
 
+function formatEquipment(itemArr) {
+    const itemQuantityMap = {};
+    itemArr.forEach(item => {
+        itemQuantityMap[item] = (itemQuantityMap[item] ?? 0) + 1;
+    })
+    return Object.keys(itemQuantityMap).map(item=>{
+        const {name} = WEAPONS[item];
+        const quantity = itemQuantityMap[item];
+        return quantity === 1 ? name : `${quantity} x ${name}`;
+    }).join(", ");
+}
+
 function createSquadElement(stats) {
     const squadElement = cloneTemplate("squadTemplate");
     const setText = (selector, text) => squadElement.querySelector(selector).textContent = text;
@@ -80,7 +92,7 @@ function createSquadElement(stats) {
         .map(id => `${SKILLS[id].name} ${formatSkillScore(stats, id)}`);
     const specialists = stats.specialists.map(({ skill, raise, equipment }) => {
         const score = formatSkillScore(stats, skill, raise);
-        const carrying = equipment ? ` with ${WEAPONS[equipment].name}` : "";
+        const carrying = equipment.length ? ` with ${formatEquipment(equipment)}` : "";
         return `${SKILLS[skill].name} ${score}${carrying}`;
     });
     setText(".numberInSquad", stats.numberInSquad);
@@ -89,7 +101,7 @@ function createSquadElement(stats) {
     setText(".move", stats.move);
     setText(".attributeScores", ATTRIBUTES.map(attr => `${attr} ${formatAttributeScore(stats, attr)}`).join("  "));
     setText(".raisedSkills", raisedSkills.join(", ") || "none raised");
-    setText(".weapons", stats.weaponsEquipment.map(id => WEAPONS[id].name).join(", ") || "none");
+    setText(".weapons", formatEquipment(stats.weaponsEquipment) || "none");
     setText(".armor", stats.armor ? `${ARMOR[stats.armor].name} (${describeArmorEffect(stats.armor)})` : "none");
     setText(".commanderScore", formatSkillScore(stats, "command", stats.commander.commandRaise));
     setText(".specialistSummary", specialists.join("; ") || "none");

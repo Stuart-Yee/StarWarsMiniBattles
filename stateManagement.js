@@ -1,5 +1,5 @@
 const STORAGE_KEY = "starwars-mini-battles-state";
-const SAVE_VERSION = 1;
+const SAVE_VERSION = 2;
 const DEFAULT_FILE_NAME = "swmb-game-data.json";
 
 const NEW_STATE_TEMPLATE = {
@@ -21,6 +21,7 @@ function loadState() {
     try {
         const loaded = {...state, ...JSON.parse(saved)};
         moveSquadNames(loaded.forces);
+        updateSpecialistEquipment(loaded.forces);
         state = loaded;
     } catch (error) {
         console.error("Could not load saved state", error);
@@ -33,6 +34,20 @@ function moveSquadNames(forces) {
         const { stats } = unit.recordSheet;
         unit.name ??= stats.squadName;
         delete stats.squadName;
+    }));
+}
+
+// Legacy saves only have one piece of equipment for specialists. Need to convert to array of items
+function updateSpecialistEquipment(forces) {
+    forces.forEach(force => force.units.forEach(unit => {
+        if (unit.type === "squad" && unit.recordSheet.stats.specialists) {
+            unit.recordSheet.stats.specialists.forEach(sp => {
+                if(!Array.isArray(sp.equipment)) {
+                    const contents = sp.equipment;
+                    sp.equipment = contents ? [contents] : [];
+                }
+            })
+        }
     }));
 }
 
@@ -59,7 +74,7 @@ function parseImport(importData) {
     } 
     if (!parsedData?.version) {
         errorObj = {printError: UNSUPPORTED_ERR, sysError: "No version property."};
-    } else if (parsedData.version !== SAVE_VERSION) {
+    } else if (parsedData.version > SAVE_VERSION) {
         errorObj = {
             printError: INCORRECT_VERSION_ERR, 
             sysError: `File version: ${parsedData.version}; this release only supports ${SAVE_VERSION}`
@@ -81,6 +96,7 @@ function parseImport(importData) {
     }
     const importedData = {...structuredClone(NEW_STATE_TEMPLATE), ...parsedData.state};
     moveSquadNames(importedData.forces);
+    updateSpecialistEquipment(importedData.forces);
     return importedData;
 }
 

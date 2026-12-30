@@ -66,12 +66,12 @@
                             <button type="button" id="add-optional-skill">Add Skill</button>
                         </div>
                     </fieldset>
-                    <fieldset>
+                    <fieldset id="squad-equipment" class="equipmentPicker">
                         <legend>Weapons (every trooper)</legend>
-                        <ul id="selected-weapons"></ul>
+                        <ul class="equipmentList"></ul>
                         <div class="pickerRow">
-                            <label>Weapon <select id="weaponSelect"></select></label>
-                            <button type="button" id="add-weapon">Add Weapon</button>
+                            <label>Weapon <select class="equipmentSelect"></select></label>
+                            <button type="button" class="addEquipment">Add Weapon</button>
                         </div>
                     </fieldset>
                     <fieldset>
@@ -163,10 +163,10 @@
             <span class="skillScore score"></span>
         </label>
     </template>
-    <template id="selectedWeaponTemplate">
+    <template id="equipmentItemTemplate">
         <li>
-            <span class="weaponName"></span>
-            <button type="button" class="removeWeapon">Remove</button>
+            <span class="equipmentName"></span>
+            <button type="button" class="removeEquipment">Remove</button>
         </li>
     </template>
     <template id="specialistTemplate">
@@ -178,11 +178,13 @@
                 <input type="number" class="specialistRaise" min="0" value="0" required>
                 <span class="specialistScore score"></span>
             </label>
-            <label>Extra equipment
-                <select class="specialistEquipment">
-                    <option value="">None</option>
-                </select>
-            </label>
+            <div class="equipmentPicker">
+                <ul class="equipmentList"></ul>
+                <div class="pickerRow">
+                    <label>Extra equipment <select class="equipmentSelect"></select></label>
+                    <button type="button" class="addEquipment">Add</button>
+                </div>
+            </div>
             <button type="button" class="removeSpecialist">Remove Specialist</button>
         </div>
     </template>

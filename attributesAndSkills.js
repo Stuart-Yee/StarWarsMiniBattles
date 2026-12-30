@@ -5,16 +5,20 @@ const ATTRIBUTES = ["DEX", "KNO", "MEC", "PER", "STR", "TEC"];
 const SKILLS = {
     blaster: { name: "Blaster", attr: "DEX", units: ["squad", "hero"], defaultFor: ["squad", "hero"] },
     blasterArty: { name: "Blaster Arty", attr: "DEX", units: ["squad", "hero"], defaultFor: ["squad", "hero"] },
+    bowcaster: { name: "Bowcaster", attr: "DEX", units: ["squad", "hero"], defaultFor: [] },
     brawlParry: {name: "Brawl. Parry", attr: "DEX", units: ["hero"], defaultFor: ["hero"]},
     dodge: {name: "Dodge", attr: "DEX", units: ["hero"], defaultFor: ["hero"]},
     grenade: { name: "Grenade", attr: "DEX", units: ["squad", "hero"], defaultFor: ["squad", "hero"] },
     lightsaber: { name: "Lightsaber", attr: "DEX", units: ["squad", "hero"], defaultFor:[]},
     meleeParry: {name: "Melee Parry", attr: "DEX", units: ["hero"], defaultFor: ["hero"]},
     meleeCombat: { name: "Melee Combat", attr: "DEX", units: ["squad", "hero"], defaultFor: ["squad", "hero"] },
+    vehicleBlasters: { name: "Vehicle Blasters", attr: "DEX", units: ["squad", "hero"], defaultFor: [] },
+
 
     survival: { name: "Survival", attr: "KNO", units: ["squad", "hero"], defaultFor: ["squad", "hero"] },
 
     beastRiding: { name: "Beast Riding", attr: "MEC", units: ["squad", "hero"], defaultFor: ["squad", "hero"] },
+    walkerOperation: { name: "Walker Operation", attr: "MEC", units: ["squad", "hero"], defaultFor: [] },
 
     command: { name: "Command", attr: "PER", units: ["squad", "hero"], defaultFor: ["squad", "hero"] },
     con: {name: "Con", attr: "PER", units: ["hero"], defaultFor: []},

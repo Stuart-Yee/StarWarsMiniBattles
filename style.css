@@ -321,13 +321,13 @@
     margin-top: 0.75rem;
 }
 
-#selected-weapons {
+.equipmentList {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-#selected-weapons li {
+.equipmentList li {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -351,6 +351,10 @@
     margin-bottom: 0.75rem;
     padding-bottom: 0.75rem;
     border-bottom: 1px solid #ccc;
+}
+
+.specialistElement .equipmentPicker {
+    justify-self: stretch;
 }
 
 /* Stays in view while the rest of the form scrolls */
