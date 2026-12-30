@@ -4,11 +4,20 @@ const TROOP_QUALITIES = {
     E: { name: "Elite", cost: 20 }
 };
 
+// Get's the parent skill of a specilization and returns a full Skill object with the parent Attribute
+function getSkillFromSpecialization(stats, skillId) {
+    const separatorIndex = skillId.indexOf(":");
+    if (separatorIndex === -1) return SKILLS[skillId]; // Not a specialization, returns the skill
+    const parent = SKILLS[skillId.slice(0, separatorIndex)];
+    return { name: `${parent.name}: ${skillId.slice(separatorIndex + 1)}`, attr: parent.attr};
+
+}
+
 // A trooper's score in that skill, before any armor modifier
 function getSkillScore(stats, skillId) {
-    const parentAttr = SKILLS[skillId].attr;
+    const parentAttr = getSkillFromSpecialization(stats, skillId).attr;
     const attrScore = stats.attributes[parentAttr];
-    const skillCost = stats.skillRaises[skillId] ?? 0;
+    const skillCost = stats.skillRaises[skillId] ?? stats.specializations?.[skillId]?.raise ?? 0;
     return attrScore + skillCost;
 }
 
@@ -22,8 +31,13 @@ function getAttributeArmorModifier(stats, attr) {
 
 // DEX skills share the DEX penalty. STR skills don't get the damage resistance bonus.
 function getSkillArmorModifier(stats, skillId) {
-    const parentAttr = SKILLS[skillId].attr;
+    const parentAttr = getSkillFromSpecialization(stats, skillId).attr;
     return parentAttr === "DEX" ? getAttributeArmorModifier(stats, "DEX") : 0;
+}
+
+function calculateSpecializationCost(stats, options=null) {
+    // options is a placeholder parameter in case house rules are used for calculating specialization cost
+    return Object.values(stats.specializations ?? {}).reduce((acc, val)=>acc + val.raise,0)
 }
 
 //  Cost of one trooper
@@ -32,12 +46,13 @@ function calculateTrooperCost(stats) {
     const moveCost = stats.move;
     const attrCost = Object.values(stats.attributes).reduce((agg, val) => agg+val, 0);
     const skillRaiseCost = Object.values(stats.skillRaises).reduce((agg, val) => agg+val, 0);
+    const skillSpecializationCost = calculateSpecializationCost(stats);
     const weaponCost = Object.values(stats.weaponsEquipment).reduce((agg, val) => {
         const itemCost = WEAPONS[val].cost;
         return agg + itemCost;
     }, 0);
     const armorCost = ARMOR[stats.armor]?.cost ?? 0;
-    return qualityCost + moveCost + attrCost + skillRaiseCost + weaponCost + armorCost;
+    return qualityCost + moveCost + attrCost + skillRaiseCost + skillSpecializationCost + weaponCost + armorCost;
 }
 
 //  Total for the squad

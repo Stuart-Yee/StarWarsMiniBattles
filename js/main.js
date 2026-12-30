@@ -89,12 +89,12 @@ function createSquadElement(stats) {
     const squadElement = cloneTemplate("squadTemplate");
     const setText = (selector, text) => squadElement.querySelector(selector).textContent = text;
 
-    const raisedSkills = Object.keys(stats.skillRaises)
-        .map(id => `${SKILLS[id].name} ${formatSkillScore(stats, id)}`);
+    const raisedSkills = Object.keys({...stats.skillRaises, ...stats.specializations})
+        .map(id => `${getSkillFromSpecialization(stats, id).name} ${formatSkillScore(stats, id)}`);
     const specialists = stats.specialists.map(({ skill, raise, equipment }) => {
         const score = formatSkillScore(stats, skill, raise);
         const carrying = equipment.length ? ` with ${formatEquipment(equipment)}` : "";
-        return `${SKILLS[skill].name} ${score}${carrying}`;
+        return `${getSkillFromSpecialization(stats, skill).name} ${score}${carrying}`;
     });
     const { walk, run } = calculateWalkRun(stats);
     setText(".numberInSquad", stats.numberInSquad);
