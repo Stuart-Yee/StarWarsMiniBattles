@@ -10,4 +10,5 @@ function duplicateUnit(force, unitId) {
     force.units.push(newUnit);
     state.nextUnitId++;
     saveState();
+    return newUnit;
 }

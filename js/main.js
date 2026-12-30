@@ -65,6 +65,7 @@ function createUnitElement(unit, cost) {
     unitElement.querySelector(".unitCost").textContent = `SGP Cost: ${cost}`;
     unitElement.querySelector(".editUnit").hidden = state.phase !== "setup";
     unitElement.querySelector(".deleteUnit").hidden = state.phase !== "setup";
+    unitElement.querySelector(".duplicateUnit").hidden = state.phase !== "setup";
     const details = unitElement.querySelector(".unitDetails");
     if (unit.type === "squad") {
         details.append(createSquadElement(unit.recordSheet.stats));
@@ -142,7 +143,7 @@ async function downloadState() {
 }
 
 document.getElementById("forces").addEventListener("click", event => {
-    const button = event.target.closest(".addUnit, .editUnit, .deleteUnit");
+    const button = event.target.closest(".addUnit, .editUnit, .deleteUnit, .duplicateUnit");
     if (!button) return;
     const forceId = Number(button.closest(".forceElement").dataset.forceId);
     const force = state.forces.find(force => force.id === forceId);
@@ -160,6 +161,12 @@ document.getElementById("forces").addEventListener("click", event => {
             deleteUnit(force, unit.id);
             renderForces();
         }
+    } else if (button.matches(".duplicateUnit")) {
+        const unitId = Number(button.closest(".unitElement").dataset.unitId);
+        const newUnit = duplicateUnit(force, unitId);
+        renderForces();
+        document.getElementById(`unit-${newUnit.id}`).scrollIntoView({ block: "nearest" });
+        if (newUnit.type === "squad") showEditSquadForm(newUnit);
     }
 });
 

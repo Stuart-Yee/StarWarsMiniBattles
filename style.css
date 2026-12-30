@@ -171,7 +171,8 @@
     white-space: pre-wrap; /* keeps the double spaces between scores */
 }
 
-.editUnit {
+.editUnit,
+.duplicateUnit {
     margin-top: 0.5rem;
     padding: 0.25rem 0.75rem;
     border: 1px solid #1f3a5f;
@@ -184,7 +185,9 @@
 }
 
 .editUnit:hover,
-.editUnit:focus-visible {
+.editUnit:focus-visible,
+.duplicateUnit:hover,
+.duplicateUnit:focus-visible {
     background: #1f3a5f;
     color: white;
 }

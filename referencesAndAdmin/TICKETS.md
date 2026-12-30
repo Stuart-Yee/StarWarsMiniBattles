@@ -4,8 +4,6 @@
   - Any unit can have them. Needs `customSkills` on the unit and a `getSkill` lookup that checks it.
 - [ ] **FEAT** - Skill specializations
   - Book rules and cost to be defined. See `HOUSE_RULES.md` for half-cost specializations and the Repeating Blaster requirement.
-- [ ] **FEAT** - Duplicate a squad
-  - The copy needs its own ID and its own copy of the stats.
 - [ ] **FEAT** - Display weapon/equipment details on card
   - Damage should include STR or Control where it applies.
 - [ ] **FEAT** - Calculate Walk Rate and Run Rate
@@ -41,3 +39,5 @@
   - A specialist's `equipment` is now a list, which raised `SAVE_VERSION` to 2. `updateSpecialistEquipment()` in `stateManagement.js` converts older saves and exported files.
 - [x] **CHORE** - Reorganize JS files
   - Game data is in `js/referenceTables/`, unit code in `js/unitManagement/`, and `main.js` and `stateManagement.js` in `js/`. Icons are in `icons/`, and the tickets, house rules and schema in `referencesAndAdmin/`. The script tags in `index.html` load in order, so a new file needs its tag in the right place.
+- [x] **FEAT** - Duplicate a squad
+  - `duplicateUnit()` in `unitManagement.js` works for any unit type. The copy is exact apart from its ID, goes at the bottom of the force, and opens in the edit form so it can be renamed. Canceling the form keeps the copy.
