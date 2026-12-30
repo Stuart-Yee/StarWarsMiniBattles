@@ -8,6 +8,10 @@
   - `deleteUnit()` in `unitManagement.js` works for any unit type. Closes the form if the deleted squad is open in it.
 - [x] **BUGFIX** - Spacetrooper armor cost fix
   - Changed from 10 to 50 SGP in `armor.js`.
+- [ ] **BUGFIX** - Support multiples of the same item
+  - Regular troops and specialists can both carry more than one of an item, such as 2 grenades. Show them as "2 x Grenade" on the card and in the form, and count every one in the unit cost.
+  - Today the form ignores a weapon that is already on the list, and a specialist holds only one item.
+  - Suggested storage: repeat the key, such as `["grenade", "grenade"]`. `weaponsEquipment` can already hold that and its cost adds up. A specialist's `equipment` would change from one key to a list, so older saves and exported files need converting. Update `schema.json` too.
 - [ ] **FEAT** - Write-in skills
   - Any unit can have them. Needs `customSkills` on the unit and a `getSkill` lookup that checks it.
 - [ ] **FEAT** - Skill specializations
