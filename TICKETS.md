@@ -1,9 +1,5 @@
 # Squad Builder Tickets
 
-- [ ] **BUGFIX** - Support multiples of the same item
-  - Regular troops and specialists can both carry more than one of an item, such as 2 grenades. Show them as "2 x Grenade" on the card and in the form, and count every one in the unit cost.
-  - Today the form ignores a weapon that is already on the list, and a specialist holds only one item.
-  - Suggested storage: repeat the key, such as `["grenade", "grenade"]`. `weaponsEquipment` can already hold that and its cost adds up. A specialist's `equipment` would change from one key to a list, so older saves and exported files need converting. Update `schema.json` too.
 - [ ] **FEAT** - Write-in skills
   - Any unit can have them. Needs `customSkills` on the unit and a `getSkill` lookup that checks it.
 - [ ] **FEAT** - Skill specializations
@@ -19,7 +15,7 @@
 - [x] **FEAT** - Save to localStorage
   - In `stateManagement.js`. Call `saveState()` after each state change. Includes Start Over, which clears everything after a confirm.
 - [x] **FEAT** - Export/import state
-  - `exportState()` and `parseImport()` are in `stateManagement.js`; the buttons and file handling are in `main.js`. Files include the app name and `SAVE_VERSION`. If the saved format changes, raise the version and convert older files in `parseImport()`, which currently accepts only the current version.
+  - `exportState()` and `parseImport()` are in `stateManagement.js`; the buttons and file handling are in `main.js`. Files include the app name and `SAVE_VERSION`. If the saved format changes, raise the version and convert older data in both `loadState()` and `parseImport()`. Files from newer versions are rejected.
 - [x] **FEAT** - Delete a squad
   - `deleteUnit()` in `unitManagement.js` works for any unit type. Closes the form if the deleted squad is open in it.
 - [x] **BUGFIX** - Spacetrooper armor cost fix
@@ -34,3 +30,6 @@
   - Matches what the app saves. Ideas for later, such as battle status, are under `_planned`. Update it whenever a unit stores something new.
 - [x] **CHORE** - Delete `weapons.json`
   - Was an unused copy of `weapons.js`.
+- [x] **BUGFIX** - Support multiples of the same item
+  - Regular troops and specialists can both carry more than one of an item, shown as "2 x Grenade". Each copy repeats the key, such as `["grenade", "grenade"]`, and every copy counts toward the cost.
+  - A specialist's `equipment` is now a list, which raised `SAVE_VERSION` to 2. `updateSpecialistEquipment()` in `stateManagement.js` converts older saves and exported files.
