@@ -2,8 +2,8 @@
 
 - [x] **FEAT** - Save to localStorage
   - In `stateManagement.js`. Call `saveState()` after each state change. Includes Start Over, which clears everything after a confirm.
-- [ ] **FEAT** - Export/import state
-  - Download the whole `state` as a JSON file and load it back later. Include a version number, check the file before replacing anything, and confirm before overwriting current forces. Call `closeSquadForm()` before replacing `state`, as `startOver()` does.
+- [x] **FEAT** - Export/import state
+  - `exportState()` and `parseImport()` are in `stateManagement.js`; the buttons and file handling are in `main.js`. Files include the app name and `SAVE_VERSION`. If the saved format changes, raise the version and convert older files in `parseImport()`, which currently accepts only the current version.
 - [x] **FEAT** - Delete a squad
   - `deleteUnit()` in `unitManagement.js` works for any unit type. Closes the form if the deleted squad is open in it.
 - [x] **BUGFIX** - Spacetrooper armor cost fix
