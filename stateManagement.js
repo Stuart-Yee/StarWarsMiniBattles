@@ -1,4 +1,6 @@
 const STORAGE_KEY = "starwars-mini-battles-state";
+const SAVE_VERSION = 1;
+const DEFAULT_FILE_NAME = "swmb-game-data.json";
 
 const NEW_STATE_TEMPLATE = {
     "phase": "setup",
@@ -37,4 +39,8 @@ function moveSquadNames(forces) {
 function refreshState() {
     state = structuredClone(NEW_STATE_TEMPLATE);
     saveState();
+}
+
+function exportState() {
+    return JSON.stringify({app: STORAGE_KEY, version: SAVE_VERSION, state}, null, 2);
 }

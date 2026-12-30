@@ -42,8 +42,8 @@ function createForce(name) {
 }
 
 function createForceElement(f) {
-    const unitCosts = f.units.map(u=>calculateUnitCost(u));
-    const totalSGPCost = unitCosts.reduce((acc, cur)=>acc+cur,0);
+    const unitCosts = f.units.map(u => calculateUnitCost(u));
+    const totalSGPCost = unitCosts.reduce((acc, cur) => acc + cur, 0);
     const template = document.getElementById("forceTemplate");
     const forceElement = template.content.querySelector(".forceElement").cloneNode(true);
     forceElement.id = `force-${f.id}`;
@@ -51,7 +51,7 @@ function createForceElement(f) {
     forceElement.querySelector(".forceName").textContent = f.name;
     forceElement.querySelector(".forceTotalSGPCost").textContent = `Total SGP: ${totalSGPCost}`;
     forceElement.querySelector(".addUnit").hidden = state.phase !== "setup";
-    forceElement.querySelector(".unitsArray").replaceChildren(...f.units.map((u, i)=>{return createUnitElement(u, unitCosts[i])}));
+    forceElement.querySelector(".unitsArray").replaceChildren(...f.units.map((u, i) => { return createUnitElement(u, unitCosts[i]) }));
     return forceElement;
 }
 
@@ -102,6 +102,33 @@ function renderForces() {
 
 }
 
+async function downloadState() {
+    if (!window.showSaveFilePicker) {
+        // Download with link
+        const blob = new Blob([exportState()], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = DEFAULT_FILE_NAME;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        return;
+    }
+    try {
+        const handle = await window.showSaveFilePicker({
+            suggestedName: DEFAULT_FILE_NAME,
+            types: [{ description: "Game data", accept: { "application/json": [".json"] } }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(exportState());
+        await writable.close();
+
+    } catch (error) {
+        if (error.name === "AbortError") return; // Clicked 'Cancel' not a true error
+        console.error("Could not save the file", error);
+        alert("Sorry, the file could not be saved.");
+    }
+}
+
 document.getElementById("forces").addEventListener("click", event => {
     const button = event.target.closest(".addUnit, .editUnit, .deleteUnit");
     if (!button) return;
@@ -109,7 +136,7 @@ document.getElementById("forces").addEventListener("click", event => {
     const force = state.forces.find(force => force.id === forceId);
     if (button.matches(".addUnit")) {
         showAddSquadForm(force);
-    } else if (button.matches(".editUnit")){
+    } else if (button.matches(".editUnit")) {
         const unitId = Number(button.closest(".unitElement").dataset.unitId);
         const unit = force.units.find(unit => unit.id === unitId);
         if (unit.type === "squad") showEditSquadForm(unit);
@@ -133,6 +160,7 @@ function renderPhase() {
 document.getElementById("phase-create").addEventListener("click", startOver);
 document.getElementById("show-add-force").addEventListener("click", showAddForceForm);
 document.getElementById("start-over").addEventListener("click", startOver);
+document.getElementById("download").addEventListener("click", downloadState);
 
 loadState();
 renderForces();
