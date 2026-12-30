@@ -55,10 +55,7 @@ function parseImport(importData) {
     try {
         parsedData = JSON.parse(importData);
     } catch (error) {
-        errorObj = {printError: BAD_JSON_ERR, sysError: error};
-        console.error(errorObj.printError, errorObj.sysError);
-        alert(errorObj.printError);
-        return;
+        throw new Error(BAD_JSON_ERR, {cause:error});
     } 
     if (!parsedData?.version) {
         errorObj = {printError: UNSUPPORTED_ERR, sysError: "No version property."};
@@ -80,9 +77,7 @@ function parseImport(importData) {
         errorObj = {printError: NO_GAME_DATA, sysError: "Missing forces data or forces is not an array."}
     }
     if (errorObj) {
-        console.error(errorObj.printError, errorObj.sysError);
-        alert(errorObj.printError);
-        return;
+        throw new Error(errorObj.printError, {cause: errorObj.sysError});
     }
     const importedData = {...structuredClone(NEW_STATE_TEMPLATE), ...parsedData.state};
     moveSquadNames(importedData.forces);
